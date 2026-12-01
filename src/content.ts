@@ -2,7 +2,7 @@ export type Language = 'en' | 'fr'
 export const contactEmail = 'contact@gapinter.org'
 
 const en = {
-  nav: ['Expertise', 'Approach', 'Impact', 'Contact'],
+  nav: ['Expertise', 'Approach', 'Impact', 'About', 'Contact'],
   skip: 'Skip to content',
   menu: 'Menu',
   mobileMenuDescription: 'Navigate the GAP International website.',
@@ -30,10 +30,11 @@ const en = {
     ['Measure', 'Track progress, learn and refine for lasting results.'],
   ],
   impactLabel: 'Impact',
+  impactLink: 'Explore our impact priorities',
   impactTitle: 'Making changes meaningful',
   impactIntro: 'Our work connects professional expertise with practical needs.',
   missionTitle: 'Talent is everywhere. Opportunity is not.',
-  mission: 'We believe where people live should not determine what they can achieve. Our commitment is to connect knowledge, technology and opportunity across communities.',
+  mission: 'We believe that where people live should not determine what they can achieve. Our commitment is to connect knowledge, technology and opportunity across communities.',
   workshopImage: 'Illustration of a facilitator leading a team workshop',
   contactTitle: 'Let’s shape what comes next',
   contactIntro: 'Whether you are a professional, an entrepreneur, an institution or a community organization, we welcome a conversation about what matters to you.',
@@ -63,7 +64,7 @@ const en = {
 
 const fr: typeof en = {
   ...en,
-  nav: ['Expertise', 'Approche', 'Impact', 'Contact'],
+  nav: ['Expertise', 'Approche', 'Impact', 'À propos', 'Contact'],
   skip: 'Aller au contenu',
   menu: 'Menu',
   footerNav: 'Navigation de pied de page',
@@ -91,6 +92,7 @@ const fr: typeof en = {
     ['Mesurer', 'Suivre les progrès, en tirer des enseignements et ajuster la démarche dans la durée.'],
   ],
   impactLabel: 'Impact',
+  impactLink: 'Découvrir nos priorités d’action',
   impactTitle: 'Donner du sens au changement',
   impactIntro: 'Notre action relie l’expertise professionnelle aux besoins concrets.',
   missionTitle: 'Le talent est partout. Les opportunités ne le sont pas.',

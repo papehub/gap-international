@@ -280,3 +280,40 @@ button { cursor: pointer; }
     padding: 1.5rem 0 0;
   }
 }
+
+.site-header a[aria-current="page"], .footer a[aria-current="page"] {
+  color: var(--wine);
+  text-decoration: underline;
+  text-underline-offset: .24em;
+}
+.expertise-intro .editorial-descriptor {
+  color: var(--wine);
+  font-size: .8125rem;
+}
+.editorial-article { max-width: 74rem; }
+.editorial-article-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+  gap: clamp(20px, 5vw, 76px);
+  padding-block: clamp(26px, 4vw, 58px);
+  border-bottom: 1px solid var(--line);
+}
+.editorial-article-row h2 {
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 2.7vw, 2.85rem);
+  font-weight: 650;
+  line-height: 1.13;
+  letter-spacing: -.035em;
+}
+.editorial-article-row p {
+  max-width: 60ch;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  line-height: 1.65;
+}
+.editorial-philosophy h2 { color: var(--wine); }
+.impact-mission figcaption { color: var(--muted); font-size: .875rem; margin-top: .45rem; }
+
+@media (max-width: 700px) {
+  .editorial-article-row { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+}

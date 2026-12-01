@@ -10,6 +10,8 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as ImpactRouteImport } from './routes/impact'
 import { Route as ExpertiseAdvisoryRouteImport } from './routes/expertise/advisory'
 import { Route as ExpertiseCommunityRouteImport } from './routes/expertise/community'
 import { Route as ExpertiseDevelopmentRouteImport } from './routes/expertise/development'
@@ -17,6 +19,16 @@ import { Route as ExpertiseDevelopmentRouteImport } from './routes/expertise/dev
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImpactRoute = ImpactRouteImport.update({
+  id: '/impact',
+  path: '/impact',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExpertiseAdvisoryRoute = ExpertiseAdvisoryRouteImport.update({
@@ -37,12 +49,16 @@ const ExpertiseDevelopmentRoute = ExpertiseDevelopmentRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/impact': typeof ImpactRoute
   '/expertise/advisory': typeof ExpertiseAdvisoryRoute
   '/expertise/community': typeof ExpertiseCommunityRoute
   '/expertise/development': typeof ExpertiseDevelopmentRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/impact': typeof ImpactRoute
   '/expertise/advisory': typeof ExpertiseAdvisoryRoute
   '/expertise/community': typeof ExpertiseCommunityRoute
   '/expertise/development': typeof ExpertiseDevelopmentRoute
@@ -50,6 +66,8 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/impact': typeof ImpactRoute
   '/expertise/advisory': typeof ExpertiseAdvisoryRoute
   '/expertise/community': typeof ExpertiseCommunityRoute
   '/expertise/development': typeof ExpertiseDevelopmentRoute
@@ -58,18 +76,24 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/about'
+    | '/impact'
     | '/expertise/advisory'
     | '/expertise/community'
     | '/expertise/development'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/about'
+    | '/impact'
     | '/expertise/advisory'
     | '/expertise/community'
     | '/expertise/development'
   id:
     | '__root__'
     | '/'
+    | '/about'
+    | '/impact'
     | '/expertise/advisory'
     | '/expertise/community'
     | '/expertise/development'
@@ -77,6 +101,8 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  ImpactRoute: typeof ImpactRoute
   ExpertiseAdvisoryRoute: typeof ExpertiseAdvisoryRoute
   ExpertiseCommunityRoute: typeof ExpertiseCommunityRoute
   ExpertiseDevelopmentRoute: typeof ExpertiseDevelopmentRoute
@@ -89,6 +115,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/impact': {
+      id: '/impact'
+      path: '/impact'
+      fullPath: '/impact'
+      preLoaderRoute: typeof ImpactRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/expertise/advisory': {
@@ -117,6 +157,8 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  ImpactRoute: ImpactRoute,
   ExpertiseAdvisoryRoute: ExpertiseAdvisoryRoute,
   ExpertiseCommunityRoute: ExpertiseCommunityRoute,
   ExpertiseDevelopmentRoute: ExpertiseDevelopmentRoute,

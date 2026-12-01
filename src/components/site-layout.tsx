@@ -23,11 +23,18 @@ export function useSite() {
   return site
 }
 
-const anchors = ['expertise', 'approach', 'impact', 'footer-contact']
+const navigationTargets = [
+  { anchor: 'expertise' },
+  { anchor: 'approach' },
+  { path: '/impact' },
+  { path: '/about' },
+  { anchor: 'footer-contact' },
+] as const
 type Inquiry = { type: 'inquiry'; subject: string; topic: number } | { type: 'legal'; index: number }
 
 export function SiteLayout({ children }: { children: ReactNode }) {
-  const onHome = useRouterState({ select: (state) => state.location.pathname === '/' })
+  const pathname = useRouterState({ select: (state) => state.location.pathname })
+  const onHome = pathname === '/'
   const homePath = onHome ? '' : '/'
   const [language, setLanguage] = useState<Language>('en')
   const [menuOpen, setMenuOpen] = useState(false)
@@ -87,9 +94,20 @@ export function SiteLayout({ children }: { children: ReactNode }) {
     }
   }
 
-  const navigation = t.nav.map((label, index) => (
-    <a key={anchors[index]} href={homePath + '#' + anchors[index]}>{label}</a>
-  ))
+  function navigation(mobile = false) {
+    return navigationTargets.map((target, index) => {
+      if ('path' in target) {
+        return <a key={target.path} href={target.path} aria-current={pathname.replace(/\/$/, '') === target.path ? 'page' : undefined}>
+          {t.nav[index]}{mobile && <ArrowRight size={18} aria-hidden="true" />}
+        </a>
+      }
+
+      return <a key={target.anchor} href={homePath + '#' + target.anchor}
+        onClick={mobile && onHome ? (event) => selectMenuSection(event, target.anchor) : undefined}>
+        {t.nav[index]}{mobile && <ArrowRight size={18} aria-hidden="true" />}
+      </a>
+    })
+  }
 
   return (
     <SiteContext.Provider value={{ language, consult }}>
@@ -97,7 +115,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       <header className="site-header" id="top">
         <div className="shell header-row">
           <Brand href={homePath || "#top"} />
-          <nav aria-label={t.menu} className="desktop-nav">{navigation}</nav>
+          <nav aria-label={t.menu} className="desktop-nav">{navigation()}</nav>
           <div className="header-actions">
             <div className="languages" role="group" aria-label="English / Français">
               <Button type="button" variant="ghost" lang="en" aria-label="English" aria-pressed={language === 'en'} onClick={() => chooseLanguage('en')}>EN</Button>
@@ -121,11 +139,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                   </DrawerClose>
                 </DrawerHeader>
                 <nav className="mobile-drawer-links" aria-label={t.menu}>
-                  {t.nav.map((label, index) => (
-                    <a key={anchors[index]} href={homePath + '#' + anchors[index]} onClick={onHome ? (event) => selectMenuSection(event, anchors[index]) : undefined}>
-                      {label}<ArrowRight size={18} aria-hidden="true" />
-                    </a>
-                  ))}
+                  {navigation(true)}
                 </nav>
               </DrawerContent>
             </Drawer>
@@ -139,7 +153,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         <div className="shell">
           <div className="footer-main">
             <Brand href={homePath || "#top"} />
-            <nav aria-label={t.footerNav}>{navigation}</nav>
+            <nav aria-label={t.footerNav}>{navigation()}</nav>
             <a className="footer-email" href={'mailto:' + contactEmail}><Mail aria-hidden="true" />{contactEmail}</a>
           </div>
           <div className="footer-bottom">

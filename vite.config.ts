@@ -9,7 +9,7 @@ export default defineConfig(({ command }) => ({
   plugins: [
     tailwind(),
     tanstackStart(command === 'build' ? {
-      pages: ['/', ...expertisePaths].map((path) => ({ path })),
+      pages: ['/', ...expertisePaths, '/about', '/impact'].map((path) => ({ path })),
       prerender: { enabled: true, concurrency: 1, crawlLinks: false },
     } : undefined),
     react(),

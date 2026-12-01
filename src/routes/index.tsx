@@ -80,7 +80,11 @@ function Home() {
           <div className="impact-mission">
             <h3>{t.missionTitle}</h3>
             <p>{t.mission}</p>
-            <img src={workshop} alt={t.workshopImage} width={378} height={232} loading="lazy" />
+            <a className="editorial-link" href="/impact">{t.impactLink}<ArrowRight size={16} aria-hidden="true" /></a>
+            <figure>
+              <img src={workshop} alt="" width={378} height={232} loading="lazy" />
+              <figcaption>{t.workshopImage}</figcaption>
+            </figure>
           </div>
         </div>
       </section>
