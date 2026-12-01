@@ -13,8 +13,9 @@ const registration = {
   proprietor: 'Mamadou Boye Diallo',
   ninea: '011281566',
   rccm: 'SN THS 2024 A 7113',
+  telephone: '+221 77 303 5866',
 }
-const host = 'Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723'
+const host = 'Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107'
 const operator = `${registration.proprietor}, trading as ${registration.name} (GAP International)`
 const operatorFr = `${registration.proprietor}, exploitant sous le nom commercial ${registration.name} (GAP International)`
 
@@ -39,6 +40,7 @@ export const compliance: Record<Language, {
             ['Registered acronym', registration.acronym],
             ['Registered proprietor', registration.proprietor],
             ['Legal form', 'Sole proprietorship'],
+            ['Registered business telephone', registration.telephone],
             ['Registered establishment', 'Keur Guilaye, Commune de Keur Moussa, Thiès, Senegal'],
             ['RCCM', `${registration.rccm} · registered 13 December 2024`],
             ['NINEA', `${registration.ninea} · registered 19 December 2024`],
@@ -46,11 +48,11 @@ export const compliance: Record<Language, {
         },
         {
           heading: 'Hosting',
-          paragraphs: [`${host}, United States. This is the corporate address published by Vercel. The hosting contact number for this notice is pending confirmation.`],
+          paragraphs: [`${host}, United States. Cloudflare Pages hosts the V4 preview and is the planned host for the public website. The applicable contracting entity and hosting telephone are pending confirmation.`],
         },
         {
           heading: 'Publication details pending confirmation',
-          paragraphs: ['Before publication, confirm the public business telephone number, the address that satisfies the proprietor domicile requirement, and the publication director and editorial contact as applicable. The registration address above identifies the establishment.'],
+          paragraphs: ['Before publication, confirm the address that satisfies the proprietor domicile requirement, and the publication director and editorial contact as applicable. The registration address above identifies the establishment.'],
         },
       ],
     },
@@ -72,8 +74,8 @@ export const compliance: Record<Language, {
         {
           heading: 'Providers, logs and browser storage',
           paragraphs: [
-            'Vercel serves the website. Hosting and security systems may process request data such as IP address, requested URL, time and browser or device information to deliver, protect and troubleshoot the site. Public mail routing points to OVHcloud for the GAP domain. Your own email provider also handles mail you send. Account-specific access, log retention and email backup settings are pending confirmation.',
-            'The application stores the EN or FR preference in browser local storage. Clearing site data removes it. The audited application does not set cookies or include analytics, advertising or tracking code. Provider-side settings are subject to confirmation.',
+            'Cloudflare Pages serves the V4 preview and is the planned public website host. Its hosting and security systems may process request data such as IP address, requested URL, time and browser or device information to deliver, protect and troubleshoot the site. The GAP mailbox uses OVHcloud email delivery. Your own email provider also handles mail you send. Account-specific access, log retention and email backup settings are pending confirmation.',
+            'The application stores the EN or FR preference in browser local storage. Clearing site data removes it. The audited application does not set cookies or include analytics, advertising or tracking code. The protected preview uses Cloudflare Access, which may use session cookies and record sign-in events. Confirm the provider settings and log retention before publication.',
           ],
         },
         {
@@ -82,7 +84,7 @@ export const compliance: Record<Language, {
         },
         {
           heading: 'International processing',
-          paragraphs: ['Vercel and the email delivery chain may process data outside Senegal. Confirm the applicable countries, providers and safeguards, and address any required notification or authorization with Senegal’s Commission de Protection des Données Personnelles (CDP) before publication.'],
+          paragraphs: ['Cloudflare and the email delivery chain, including OVHcloud, may process data outside Senegal. Confirm with the CDP whether the processing requires a declaration or authorization. Confirm the applicable countries, providers and safeguards, and address any required notification or authorization with Senegal’s Commission de Protection des Données Personnelles (CDP) before publication.'],
         },
         {
           heading: 'Your rights',
@@ -106,6 +108,7 @@ export const compliance: Record<Language, {
             ['Sigle enregistré', registration.acronym],
             ['Exploitant enregistré', registration.proprietor],
             ['Forme juridique', 'Entreprise individuelle'],
+            ['Téléphone professionnel enregistré', registration.telephone],
             ['Établissement enregistré', 'Keur Guilaye, Commune de Keur Moussa, Thiès, Sénégal'],
             ['RCCM', `${registration.rccm} · immatriculé le 13 décembre 2024`],
             ['NINEA', `${registration.ninea} · enregistré le 19 décembre 2024`],
@@ -113,11 +116,11 @@ export const compliance: Record<Language, {
         },
         {
           heading: 'Hébergement',
-          paragraphs: [`${host}, États-Unis. Cette adresse est celle publiée par Vercel. Le numéro de téléphone de l’hébergeur à indiquer reste à confirmer.`],
+          paragraphs: [`${host}, États-Unis. Cloudflare Pages héberge la préversion V4 et est l’hébergeur prévu pour le site public. L’entité contractante et le numéro de téléphone de l’hébergeur restent à confirmer.`],
         },
         {
           heading: 'Informations à confirmer avant publication',
-          paragraphs: ['Confirmer le téléphone professionnel public, l’adresse à publier au titre du domicile de l’exploitant, ainsi que le nom du directeur de la publication et, le cas échéant, du responsable de la rédaction. L’adresse ci-dessus désigne l’établissement enregistré.'],
+          paragraphs: ['Confirmer l’adresse à publier au titre du domicile de l’exploitant, ainsi que le nom du directeur de la publication et, le cas échéant, du responsable de la rédaction. L’adresse ci-dessus désigne l’établissement enregistré.'],
         },
       ],
     },
@@ -139,8 +142,8 @@ export const compliance: Record<Language, {
         {
           heading: 'Prestataires, journaux techniques et stockage local',
           paragraphs: [
-            'Vercel héberge le site. Les systèmes d’hébergement et de sécurité peuvent traiter l’adresse IP, l’URL demandée, l’heure et des informations sur le navigateur ou l’appareil pour fournir, sécuriser et dépanner le service. Les enregistrements publics de routage du courrier indiquent OVHcloud pour le domaine de GAP. Votre propre prestataire traite aussi les courriels que vous envoyez. Les paramètres d’accès, de conservation des journaux et de sauvegarde des courriels restent à confirmer.',
-            'Le site mémorise votre choix EN ou FR dans le stockage local de votre navigateur. Vous pouvez le supprimer en effaçant les données du site. L’application auditée ne dépose pas de cookies et n’intègre aucun code d’analyse d’audience, de publicité ou de suivi. Les paramètres des prestataires restent à confirmer.',
+            'Cloudflare Pages héberge la préversion V4 et est l’hébergeur prévu pour le site public. Ses systèmes d’hébergement et de sécurité peuvent traiter l’adresse IP, l’URL demandée, l’heure et des informations sur le navigateur ou l’appareil pour fournir, sécuriser et dépanner le service. La messagerie de GAP utilise le service de courrier d’OVHcloud. Votre propre prestataire traite aussi les courriels que vous envoyez. Les paramètres d’accès, de conservation des journaux et de sauvegarde des courriels restent à confirmer.',
+            'Le site mémorise votre choix EN ou FR dans le stockage local de votre navigateur. Vous pouvez le supprimer en effaçant les données du site. L’application auditée ne dépose pas de cookies et n’intègre aucun code d’analyse d’audience, de publicité ou de suivi. La préversion protégée utilise Cloudflare Access, qui peut déposer des cookies de session et journaliser les tentatives de connexion. Les paramètres des prestataires et la durée de conservation des journaux restent à confirmer.',
           ],
         },
         {
@@ -149,7 +152,7 @@ export const compliance: Record<Language, {
         },
         {
           heading: 'Traitements hors du Sénégal',
-          paragraphs: ['Vercel et les prestataires de messagerie peuvent traiter des données hors du Sénégal. Les pays concernés, les prestataires et les garanties doivent être confirmés, ainsi que les formalités de notification ou d’autorisation auprès de la Commission de Protection des Données Personnelles (CDP).'],
+          paragraphs: ['Cloudflare et les prestataires de messagerie, dont OVHcloud, peuvent traiter des données hors du Sénégal. Confirmer auprès de la CDP si le traitement doit faire l’objet d’une déclaration ou d’une autorisation. Les pays concernés, les prestataires et les garanties doivent être confirmés, ainsi que les formalités de notification ou d’autorisation auprès de la Commission de Protection des Données Personnelles (CDP).'],
         },
         {
           heading: 'Vos droits',

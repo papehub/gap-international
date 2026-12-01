@@ -25,3 +25,7 @@ Observed December 1, 2026. `https://www.gapinter.org/` returned HTTP 200 on Verc
 ## Brand review
 
 [Download the candidate](./gap-wordmark-green-review.webp). The arch and dot colors were sampled from the approved English advisory brochure. The candidate keeps the standalone wordmark’s 440 × 108 dimensions and original alpha mask. The original asset continues to serve the site. The candidate is kept outside the static website output.
+
+## Final Cloudflare preparation
+
+The protected Cloudflare preview has been reviewed. Use the [Cloudflare cutover and rollback runbook](cloudflare-cutover.md) for any future public move. Earlier Vercel findings in this report describe the existing deployment and the retained fallback. The registered professional telephone is confirmed and appears only on the Legal Notice. The contracting entity and hosting phone, any required domicile and publication-director disclosure, and applicability of any editorial-contact requirement remain open. Confirm the proposed 12-month retention period, provider-side logging and transfers, and any CDP formalities before removing draft markings. Keep the green-arch wordmark under review and freeze further visual work.
