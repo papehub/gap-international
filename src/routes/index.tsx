@@ -1,10 +1,10 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { ArrowRight, Check, GraduationCap, Handshake, Laptop, Layers, Mail, Menu, Sprout, UserRound, Users, X } from 'lucide-react'
+import { ArrowRight, Mail, Menu, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent, MouseEvent } from 'react'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
-import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from '@/components/ui/drawer'
+import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle, DrawerTrigger } from '@/components/ui/drawer'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
@@ -14,20 +14,11 @@ import wordmark from '../assets/gap-wordmark.webp'
 import workshop from '../assets/gap-workshop.webp'
 import { contactEmail, copy } from '../content'
 import type { Language } from '../content'
-import { useLandingMotion } from '../use-landing-motion'
-
-const digitalEn = '/gap-digital-en.png'
-const digitalFr = '/gap-digital-fr.png'
-const advisoryEn = '/gap-advisory-en.png'
-const advisoryFr = '/gap-advisory-fr.png'
 
 export const Route = createFileRoute('/')({ component: Home })
 
-const anchors = ['pillars', 'approach', 'impact', 'programs', 'footer-contact']
-const pillarIcons = [Laptop, Users, Sprout]
-const programIcons = [Layers, GraduationCap, Handshake]
-const impactIcons = [Layers, UserRound, Sprout]
-type Inquiry = { type: 'inquiry'; subject: string; topic: number } | { type: 'scope'; index: number } | { type: 'legal'; index: number }
+const anchors = ['expertise', 'approach', 'impact', 'footer-contact']
+type Inquiry = { type: 'inquiry'; subject: string; topic: number } | { type: 'legal'; index: number }
 
 function Home() {
   const [language, setLanguage] = useState<Language>('en')
@@ -36,15 +27,23 @@ function Home() {
   const opener = useRef<HTMLElement | null>(null)
   const menuTrigger = useRef<HTMLButtonElement>(null)
   const menuDestination = useRef<string | null>(null)
-  const menuConsultation = useRef(false)
-  const main = useRef<HTMLElement>(null)
-  const scrollProgress = useRef<HTMLSpanElement>(null)
   const t = copy[language]
-
-  useLandingMotion(main, scrollProgress)
 
   useEffect(() => {
     if (localStorage.getItem('gap-language') === 'fr') setLanguage('fr')
+  }, [])
+
+  useEffect(() => {
+    function resolveLegacyAnchor() {
+      if (location.hash === '#pillars' || location.hash === '#programs') {
+        history.replaceState(history.state, '', '#expertise')
+        document.getElementById('expertise')?.scrollIntoView()
+      }
+    }
+
+    resolveLegacyAnchor()
+    window.addEventListener('hashchange', resolveLegacyAnchor)
+    return () => window.removeEventListener('hashchange', resolveLegacyAnchor)
   }, [])
 
   useEffect(() => {
@@ -85,12 +84,7 @@ function Home() {
     const destination = menuDestination.current
     menuDestination.current = null
 
-    if (menuConsultation.current) {
-      event.preventDefault()
-      menuConsultation.current = false
-      opener.current = menuTrigger.current
-      setDialog({ type: 'inquiry', subject: t.consult, topic: 0 })
-    } else if (destination) {
+    if (destination) {
       event.preventDefault()
       const section = document.getElementById(destination)
       section?.focus({ preventScroll: true })
@@ -102,7 +96,6 @@ function Home() {
   const navigation = t.nav.map((label, index) => (
     <a key={anchors[index]} href={'#' + anchors[index]}>{label}</a>
   ))
-  const scope = dialog?.type === 'scope' ? t.pillars[dialog.index] : null
 
   return (
     <>
@@ -117,7 +110,6 @@ function Home() {
               <span aria-hidden="true">/</span>
               <Button type="button" variant="ghost" lang="fr" aria-label="Français" aria-pressed={language === 'fr'} onClick={() => chooseLanguage('fr')}>FR</Button>
             </div>
-            <Button type="button" className="header-cta" onClick={(event) => consult(event)}>{t.consult}</Button>
             <Drawer direction="right" open={menuOpen} onOpenChange={setMenuOpen} autoFocus>
               <DrawerTrigger asChild>
                 <Button ref={menuTrigger} type="button" variant="ghost" className="mobile-trigger" aria-label={t.menu}>
@@ -141,27 +133,21 @@ function Home() {
                     </a>
                   ))}
                 </nav>
-                <DrawerFooter className="mobile-drawer-footer">
-                  <Button type="button" className="header-cta" onClick={() => {
-                    menuConsultation.current = true
-                    setMenuOpen(false)
-                  }}>{t.consult}</Button>
-                </DrawerFooter>
               </DrawerContent>
             </Drawer>
           </div>
         </div>
-        <span ref={scrollProgress} className="scroll-progress" aria-hidden="true" />
       </header>
 
-      <main ref={main} id="main" tabIndex={-1}>
+      <main id="main" tabIndex={-1}>
         <section className="hero shell" aria-labelledby="hero-title">
           <div className="hero-copy">
             <h1 id="hero-title"><span>{t.hero}</span><span>{t.heroEmphasis}</span></h1>
             <p>{t.intro}</p>
-            <Button type="button" className="hero-action" onClick={(event) => consult(event, t.partner, 3)}>
-              {t.partner}<ArrowRight aria-hidden="true" />
-            </Button>
+            <div className="hero-note">
+              <p>{t.location}</p>
+              <a href="#approach" className="editorial-link">{t.openingLink}<ArrowRight size={16} aria-hidden="true" /></a>
+            </div>
           </div>
           <picture className="hero-photo">
             <source media="(max-width: 900px)" srcSet={collaborationMobile} width={779} height={565} />
@@ -169,135 +155,46 @@ function Home() {
           </picture>
         </section>
 
-        <section className="shell" id="pillars" tabIndex={-1} aria-labelledby="pillars-title">
-          <h2 className="sr-only" id="pillars-title">{t.capabilityTitle}</h2>
-          <div className="pillar-grid">
-            {t.pillars.map((pillar, index) => {
-              const Icon = pillarIcons[index]
-              return <article key={index} className="pillar" data-scroll-reveal>
-                <h3><Icon aria-hidden="true" /><button type="button" aria-label={pillar.title + ' — ' + t.scope}
-                  onClick={(event) => show(event, { type: 'scope', index })}>{pillar.title}</button></h3>
-                <p>{t.pillarSummaries[index]}</p>
-              </article>
-            })}
+        <section className="shell" id="expertise" tabIndex={-1} aria-labelledby="expertise-title">
+          <div className="editorial-grid">
+            <SectionHeading id="expertise-title" title={t.expertiseTitle} description={t.expertiseIntro} />
+            <ol className="editorial-list">
+              {t.expertise.map(([title, description], index) => (
+                <li key={title}>
+                  <span className="item-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                  <div><h3>{title}</h3><p>{description}</p></div>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 
         <section className="shell" id="approach" tabIndex={-1} aria-labelledby="approach-title">
           <div className="editorial-grid approach">
             <SectionHeading id="approach-title" label={t.approachLabel} title={t.approachTitle} description={t.approachIntro} />
-            <ol className="phase-list">
+            <ol className="editorial-list">
               {t.phases.map(([title, description], index) => (
-                <li key={index} data-scroll-reveal><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><div><h3>{title}</h3><p>{description}</p></div></li>
+                <li key={index}><span className="item-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><div><h3>{title}</h3><p>{description}</p></div></li>
               ))}
             </ol>
           </div>
         </section>
 
-        <section className="shell" id="programs" tabIndex={-1} aria-labelledby="programs-title">
-          <div className="editorial-grid programs">
-            <div className="programs-intro">
-              <SectionHeading id="programs-title" label={t.programsLabel} title={t.programsTitle} description={t.programsIntro} />
-              <img data-scroll-reveal src={workshop} alt={t.workshopImage} width={378} height={232} loading="lazy" />
-            </div>
-            <div className="program-list">
-              {t.programs.map(([title, description], index) => {
-                const Icon = programIcons[index]
-                return <article className="program-row" key={index} data-scroll-reveal>
-                  <span className="section-icon"><Icon aria-hidden="true" /></span>
-                  <div>
-                    <h3><button type="button" aria-label={title + ' — ' + t.programInquiry}
-                      onClick={(event) => consult(event, title, index)}>{title}</button></h3>
-                    <p>{description}</p>
-                  </div>
-                </article>
-              })}
+        <section className="shell" id="impact" tabIndex={-1} aria-labelledby="impact-title">
+          <div className="editorial-grid">
+            <SectionHeading id="impact-title" label={t.impactLabel} title={t.impactTitle} description={t.impactIntro} />
+            <div className="impact-mission">
+              <h3>{t.missionTitle}</h3>
+              <p>{t.mission}</p>
+              <img src={workshop} alt={t.workshopImage} width={378} height={232} loading="lazy" />
             </div>
           </div>
         </section>
 
-        
-<section className="shell" id="impact" tabIndex={-1} aria-labelledby="impact-title">
-  <div className="impact">
-    <SectionHeading id="impact-title" label={t.impactLabel} title={t.impactTitle} />
-
-    <div className="impact-grid">
-      {t.impactOutcomes.map(([title, detail], index) => {
-        const Icon = impactIcons[index]
-        return (
-          <article className="impact-outcome" key={index} data-scroll-reveal>
-            <span className="section-icon"><Icon aria-hidden="true" /></span>
-            <h3>{title}</h3>
-            <p>{detail}</p>
-          </article>
-        )
-      })}
-    </div>
-
-    <div className="program-profiles">
-      <SectionHeading
-        id="program-profiles-title"
-        label={t.programProfilesLabel}
-        title={t.programProfilesTitle}
-        description={t.programProfilesIntro}
-      />
-
-      <div className="profile-grid">
-        <article className="profile-card">
-          <h3>Smart Digital Essentials</h3>
-          <p>
-            {language === 'fr'
-              ? 'Des compétences numériques pratiques pour le quotidien professionnel.'
-              : 'Practical digital skills for everyday professional life.'}
-          </p>
-          <a href={language === 'fr' ? digitalFr : digitalEn}
-             target="_blank" rel="noopener noreferrer">
-            <img
-              src={language === 'fr' ? digitalFr : digitalEn}
-              alt="Smart Digital Essentials"
-              width={320}
-              loading="lazy"
-            />
-            <span>
-              {language === 'fr' ? 'Découvrir le programme' : 'Explore the program'}
-            </span>
-          </a>
-        </article>
-
-        <article className="profile-card">
-          <h3>
-            {language === 'fr'
-              ? 'Conseil stratégique et transformation numérique'
-              : 'Strategic Advisory & Digital Transformation'}
-          </h3>
-          <p>
-            {language === 'fr'
-              ? 'Un accompagnement personnalisé pour les dirigeants et les organisations.'
-              : 'Tailored support for business leaders and organizations.'}
-          </p>
-          <a href={language === 'fr' ? advisoryFr : advisoryEn}
-             target="_blank" rel="noopener noreferrer">
-            <img
-              src={language === 'fr' ? advisoryFr : advisoryEn}
-              alt={language === 'fr'
-                ? 'Conseil stratégique'
-                : 'Strategic Advisory'}
-              width={320}
-              loading="lazy"
-            />
-            <span>
-              {language === 'fr' ? 'Découvrir le programme' : 'Explore the program'}
-            </span>
-          </a>
-        </article>
-      </div>
-    </div>
-  </div>
-</section>
         <section className="contact" id="footer-contact" tabIndex={-1} aria-labelledby="contact-title">
           <div className="shell contact-layout">
-            <h2 id="contact-title" data-scroll-reveal>{t.contactTitle}</h2>
-            <div data-scroll-reveal>
+            <h2 id="contact-title">{t.contactTitle}</h2>
+            <div>
               <p>{t.contactIntro}</p>
               <Button type="button" className="contact-action" onClick={(event) => consult(event)}>
                 {t.consult}<ArrowRight aria-hidden="true" />
@@ -330,21 +227,6 @@ function Home() {
         {dialog && <DialogContent className="gap-modal" overlayClassName="gap-overlay" showCloseButton={false} onCloseAutoFocus={(event) => { event.preventDefault(); opener.current?.focus() }}>
           <DialogClose asChild><Button type="button" variant="ghost" size="icon" className="modal-close" aria-label={t.close}><X /></Button></DialogClose>
           {dialog.type === 'inquiry' && <InquiryForm key={dialog.subject} language={language} subject={dialog.subject} initialTopic={dialog.topic} />}
-          {dialog.type === 'scope' && scope && <>
-            <div className="modal-header">
-              <p className="kicker">{t.pillar} {String(dialog.index + 1).padStart(2, '0')} • {scope.title}</p>
-              <DialogTitle>{scope.scopeTitle}</DialogTitle>
-              <DialogDescription>{scope.scopeDescription}</DialogDescription>
-            </div>
-            <div className="modal-body">
-              <h4>{t.deliverables}</h4>
-              <ul className="scope-list">{scope.deliverables.map((item) => <li key={item}><Check size={18} aria-hidden="true" />{item}</li>)}</ul>
-              <div className="modal-actions">
-                <DialogClose asChild><Button type="button" variant="outline">{t.close}</Button></DialogClose>
-                <Button type="button" onClick={() => setDialog({ type: 'inquiry', subject: scope.title, topic: dialog.index })}>{t.inquirePractice}</Button>
-              </div>
-            </div>
-          </>}
           {dialog.type === 'legal' && <div className="modal-header"><DialogTitle>{t.legal[dialog.index]}</DialogTitle><DialogDescription>{t.legalMessages[dialog.index]}</DialogDescription></div>}
         </DialogContent>}
       </Dialog>
@@ -356,9 +238,9 @@ function Brand() {
   return <a className="brand" href="#top"><img src={wordmark} alt="GAP International" width={440} height={108} /></a>
 }
 
-function SectionHeading({ id, label, title, description }: { id: string; label: string; title: string; description?: string }) {
-  return <div className="section-heading" data-scroll-reveal>
-    <p className="kicker">{label}</p><h2 id={id}>{title}</h2>
+function SectionHeading({ id, label, title, description }: { id: string; label?: string; title: string; description?: string }) {
+  return <div className="section-heading">
+    {label && <p className="kicker">{label}</p>}<h2 id={id}>{title}</h2>
     {description && <p className="section-intro">{description}</p>}
   </div>
 }
