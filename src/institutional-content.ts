@@ -1,3 +1,4 @@
+import { aboutSummary, impactSummary } from './editorial-summaries'
 import { copy } from './content'
 import type { Language } from './content'
 
@@ -15,9 +16,9 @@ type EditorialContent = {
 
 export const about = {
   en: {
-    title: 'Professional expertise. Human purpose.',
+    title: aboutSummary.title,
     descriptor: 'Strategy · Technology · Education',
-    intro: 'GAP International brings together international professional experience, strategic advisory, technology and education to help organizations and individuals develop their capabilities.',
+    intro: aboutSummary.intro,
     sections: [
       {
         heading: 'Who we are',
@@ -72,8 +73,8 @@ export const about = {
 
 export const impact = {
   en: {
-    title: copy.en.impactTitle,
-    intro: 'We focus on three areas where professional expertise can broaden access to knowledge, technology and opportunity.',
+    title: impactSummary.title,
+    intro: impactSummary.intro,
     sections: [
       {
         heading: 'Professional and organizational development',

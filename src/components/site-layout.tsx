@@ -27,6 +27,7 @@ const navigationTargets = [
   { anchor: 'expertise' },
   { anchor: 'approach' },
   { path: '/impact' },
+  { path: '/resources' },
   { path: '/about' },
   { anchor: 'footer-contact' },
 ] as const

@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ImpactRouteImport } from './routes/impact'
+import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as ExpertiseAdvisoryRouteImport } from './routes/expertise/advisory'
 import { Route as ExpertiseCommunityRouteImport } from './routes/expertise/community'
 import { Route as ExpertiseDevelopmentRouteImport } from './routes/expertise/development'
@@ -29,6 +30,11 @@ const AboutRoute = AboutRouteImport.update({
 const ImpactRoute = ImpactRouteImport.update({
   id: '/impact',
   path: '/impact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResourcesRoute = ResourcesRouteImport.update({
+  id: '/resources',
+  path: '/resources',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExpertiseAdvisoryRoute = ExpertiseAdvisoryRouteImport.update({
@@ -51,6 +57,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/impact': typeof ImpactRoute
+  '/resources': typeof ResourcesRoute
   '/expertise/advisory': typeof ExpertiseAdvisoryRoute
   '/expertise/community': typeof ExpertiseCommunityRoute
   '/expertise/development': typeof ExpertiseDevelopmentRoute
@@ -59,6 +66,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/impact': typeof ImpactRoute
+  '/resources': typeof ResourcesRoute
   '/expertise/advisory': typeof ExpertiseAdvisoryRoute
   '/expertise/community': typeof ExpertiseCommunityRoute
   '/expertise/development': typeof ExpertiseDevelopmentRoute
@@ -68,6 +76,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/impact': typeof ImpactRoute
+  '/resources': typeof ResourcesRoute
   '/expertise/advisory': typeof ExpertiseAdvisoryRoute
   '/expertise/community': typeof ExpertiseCommunityRoute
   '/expertise/development': typeof ExpertiseDevelopmentRoute
@@ -78,6 +87,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/impact'
+    | '/resources'
     | '/expertise/advisory'
     | '/expertise/community'
     | '/expertise/development'
@@ -86,6 +96,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/impact'
+    | '/resources'
     | '/expertise/advisory'
     | '/expertise/community'
     | '/expertise/development'
@@ -94,6 +105,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/impact'
+    | '/resources'
     | '/expertise/advisory'
     | '/expertise/community'
     | '/expertise/development'
@@ -103,6 +115,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   ImpactRoute: typeof ImpactRoute
+  ResourcesRoute: typeof ResourcesRoute
   ExpertiseAdvisoryRoute: typeof ExpertiseAdvisoryRoute
   ExpertiseCommunityRoute: typeof ExpertiseCommunityRoute
   ExpertiseDevelopmentRoute: typeof ExpertiseDevelopmentRoute
@@ -129,6 +142,13 @@ declare module '@tanstack/react-router' {
       path: '/impact'
       fullPath: '/impact'
       preLoaderRoute: typeof ImpactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources': {
+      id: '/resources'
+      path: '/resources'
+      fullPath: '/resources'
+      preLoaderRoute: typeof ResourcesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/expertise/advisory': {
@@ -159,6 +179,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   ImpactRoute: ImpactRoute,
+  ResourcesRoute: ResourcesRoute,
   ExpertiseAdvisoryRoute: ExpertiseAdvisoryRoute,
   ExpertiseCommunityRoute: ExpertiseCommunityRoute,
   ExpertiseDevelopmentRoute: ExpertiseDevelopmentRoute,

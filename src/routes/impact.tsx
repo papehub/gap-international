@@ -1,12 +1,12 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { EditorialPage } from '@/components/editorial-page'
-import { impact } from '@/institutional-content'
+import { impactSummary } from '@/editorial-summaries'
 
 export const Route = createFileRoute('/impact')({
   head: () => ({
     meta: [
-      { title: `${impact.en.title} | GAP International` },
-      { name: 'description', content: impact.en.intro },
+      { title: `${impactSummary.title} | GAP International` },
+      { name: 'description', content: impactSummary.intro },
     ],
   }),
   component: () => <EditorialPage page="impact" />,

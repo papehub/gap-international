@@ -2,7 +2,7 @@ export type Language = 'en' | 'fr'
 export const contactEmail = 'contact@gapinter.org'
 
 const en = {
-  nav: ['Expertise', 'Approach', 'Impact', 'About', 'Contact'],
+  nav: ['Expertise', 'Approach', 'Impact', 'Insights & Resources', 'About', 'Contact'],
   skip: 'Skip to content',
   menu: 'Menu',
   mobileMenuDescription: 'Navigate the GAP International website.',
@@ -64,7 +64,7 @@ const en = {
 
 const fr: typeof en = {
   ...en,
-  nav: ['Expertise', 'Approche', 'Impact', 'À propos', 'Contact'],
+  nav: ['Expertise', 'Approche', 'Impact', 'Ressources et perspectives', 'À propos', 'Contact'],
   skip: 'Aller au contenu',
   menu: 'Menu',
   footerNav: 'Navigation de pied de page',
