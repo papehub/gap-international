@@ -89,7 +89,7 @@ export const resources = {
     }],
     closing: {
       title: 'Beyond access to information',
-      text: "Our curated resources are a starting point. GAP International's broader commitment is to help individuals and organizations turn knowledge into practical capabilities through structured learning, professional guidance and real-world application.",
+      text: "Our curated resources are a starting point. GAP International's broader commitment is to help individuals, organizations and communities turn knowledge into practical capabilities through structured learning, professional guidance and real-world application.",
     },
   },
   fr: {
@@ -153,7 +153,7 @@ export const resources = {
     }],
     closing: {
       title: 'Au-delà de l’accès à l’information',
-      text: 'Les ressources que nous sélectionnons constituent un point de départ. L’engagement de GAP International est d’accompagner les individus et les organisations dans la transformation des connaissances en compétences concrètes, à travers un apprentissage structuré, un accompagnement professionnel et des applications pratiques.',
+      text: 'Les ressources que nous sélectionnons constituent un point de départ. L’engagement de GAP International est d’accompagner les individus, les organisations et les communautés dans la transformation des connaissances en compétences concrètes, à travers un apprentissage structuré, un accompagnement professionnel et des applications pratiques.',
     },
   },
 } satisfies Record<Language, ResourcesContent>

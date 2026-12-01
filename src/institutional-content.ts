@@ -26,7 +26,7 @@ export const about = {
       },
       {
         heading: 'Our purpose',
-        text: 'Our advisory and professional development work provides the economic foundation for a broader mission. We seek to connect knowledge with practice, technology with people, and ambition with opportunity.',
+        text: 'Community development is central to our mission. Our advisory and professional development work provides the economic foundation for that mission. We seek to connect knowledge with practice, technology with people, and ambition with opportunity.',
       },
       {
         heading: 'Our experience',
@@ -45,7 +45,7 @@ export const about = {
   fr: {
     title: 'Une expertise professionnelle. Une vocation humaine.',
     descriptor: 'Stratégie · Technologie · Éducation',
-    intro: 'GAP International associe expérience professionnelle internationale, conseil stratégique, technologie et éducation pour aider les organisations et les personnes à développer leurs capacités.',
+    intro: 'GAP International conjugue expérience professionnelle internationale, conseil stratégique, technologie et éducation pour accompagner les organisations, les individus et les communautés dans le renforcement de leurs capacités, l’élargissement de leurs opportunités et leur développement durable.',
     sections: [
       {
         heading: 'Qui nous sommes',
@@ -53,7 +53,7 @@ export const about = {
       },
       {
         heading: 'Notre raison d’être',
-        text: 'Nos activités de conseil et de développement professionnel forment le socle économique d’une mission plus large. Nous cherchons à relier le savoir à la pratique, la technologie aux personnes et l’ambition aux opportunités.',
+        text: 'Le développement des communautés est au cœur de notre mission. Nos activités de conseil et de développement professionnel en constituent le socle économique. Nous cherchons à relier le savoir à la pratique, la technologie aux personnes et l’ambition aux opportunités.',
       },
       {
         heading: 'Notre expérience',
@@ -96,7 +96,7 @@ export const impact = {
   },
   fr: {
     title: copy.fr.impactTitle,
-    intro: 'Nous concentrons notre action sur trois domaines dans lesquels l’expertise professionnelle peut élargir l’accès au savoir, à la technologie et aux opportunités.',
+    intro: 'Nous concentrons notre action sur trois domaines qui aident les organisations, les personnes et les communautés à mettre le savoir en pratique et à élargir l’accès à la technologie et aux opportunités.',
     sections: [
       {
         heading: 'Développement professionnel et organisationnel',
