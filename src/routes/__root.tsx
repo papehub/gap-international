@@ -1,5 +1,6 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
+import { SiteLayout } from '@/components/site-layout'
 import css from '../site.css?url'
 
 export const Route = createRootRoute({
@@ -13,7 +14,7 @@ export const Route = createRootRoute({
     ],
     links: [{ rel: 'stylesheet', href: css }],
   }),
-  component: Outlet,
+  component: () => <SiteLayout><Outlet /></SiteLayout>,
   shellComponent: Document,
 })
 

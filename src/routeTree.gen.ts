@@ -10,33 +10,76 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ExpertiseAdvisoryRouteImport } from './routes/expertise/advisory'
+import { Route as ExpertiseCommunityRouteImport } from './routes/expertise/community'
+import { Route as ExpertiseDevelopmentRouteImport } from './routes/expertise/development'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ExpertiseAdvisoryRoute = ExpertiseAdvisoryRouteImport.update({
+  id: '/expertise/advisory',
+  path: '/expertise/advisory',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExpertiseCommunityRoute = ExpertiseCommunityRouteImport.update({
+  id: '/expertise/community',
+  path: '/expertise/community',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExpertiseDevelopmentRoute = ExpertiseDevelopmentRouteImport.update({
+  id: '/expertise/development',
+  path: '/expertise/development',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/expertise/advisory': typeof ExpertiseAdvisoryRoute
+  '/expertise/community': typeof ExpertiseCommunityRoute
+  '/expertise/development': typeof ExpertiseDevelopmentRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/expertise/advisory': typeof ExpertiseAdvisoryRoute
+  '/expertise/community': typeof ExpertiseCommunityRoute
+  '/expertise/development': typeof ExpertiseDevelopmentRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/expertise/advisory': typeof ExpertiseAdvisoryRoute
+  '/expertise/community': typeof ExpertiseCommunityRoute
+  '/expertise/development': typeof ExpertiseDevelopmentRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/expertise/advisory'
+    | '/expertise/community'
+    | '/expertise/development'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/expertise/advisory'
+    | '/expertise/community'
+    | '/expertise/development'
+  id:
+    | '__root__'
+    | '/'
+    | '/expertise/advisory'
+    | '/expertise/community'
+    | '/expertise/development'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ExpertiseAdvisoryRoute: typeof ExpertiseAdvisoryRoute
+  ExpertiseCommunityRoute: typeof ExpertiseCommunityRoute
+  ExpertiseDevelopmentRoute: typeof ExpertiseDevelopmentRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +91,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/expertise/advisory': {
+      id: '/expertise/advisory'
+      path: '/expertise/advisory'
+      fullPath: '/expertise/advisory'
+      preLoaderRoute: typeof ExpertiseAdvisoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/expertise/community': {
+      id: '/expertise/community'
+      path: '/expertise/community'
+      fullPath: '/expertise/community'
+      preLoaderRoute: typeof ExpertiseCommunityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/expertise/development': {
+      id: '/expertise/development'
+      path: '/expertise/development'
+      fullPath: '/expertise/development'
+      preLoaderRoute: typeof ExpertiseDevelopmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ExpertiseAdvisoryRoute: ExpertiseAdvisoryRoute,
+  ExpertiseCommunityRoute: ExpertiseCommunityRoute,
+  ExpertiseDevelopmentRoute: ExpertiseDevelopmentRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
