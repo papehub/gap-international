@@ -7,9 +7,13 @@ import { expertisePaths } from '../expertise'
 import { copy } from '../content'
 import collaboration from '../assets/gap-collaboration.webp'
 import collaborationMobile from '../assets/gap-collaboration-mobile.webp'
-import workshop from '../assets/gap-workshop.webp'
+import { pageHead } from '@/page-head'
 
-export const Route = createFileRoute('/')({ component: Home })
+export const Route = createFileRoute('/')({
+  head: () => pageHead('/', 'GAP International | Strategy, Technology and Education',
+    'Strategic advisory, professional development and community learning from Senegal, with an international outlook.'),
+  component: Home,
+})
 
 function Home() {
   const { language, consult } = useSite()
@@ -81,10 +85,6 @@ function Home() {
             <h3>{t.missionTitle}</h3>
             <p>{t.mission}</p>
             <a className="editorial-link" href="/impact">{t.impactLink}<ArrowRight size={16} aria-hidden="true" /></a>
-            <figure>
-              <img src={workshop} alt="" width={378} height={232} loading="lazy" />
-              <figcaption>{t.workshopImage}</figcaption>
-            </figure>
           </div>
         </div>
       </section>

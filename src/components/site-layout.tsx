@@ -1,3 +1,4 @@
+import { siteUrl } from '@/page-head'
 import { useRouterState } from '@tanstack/react-router'
 import { ArrowRight, Mail, Menu, X } from 'lucide-react'
 import { createContext, useContext, useEffect, useRef, useState } from 'react'
@@ -155,7 +156,10 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           <div className="footer-main">
             <Brand href={homePath || "#top"} />
             <nav aria-label={t.footerNav}>{navigation()}</nav>
-            <a className="footer-email" href={'mailto:' + contactEmail}><Mail aria-hidden="true" />{contactEmail}</a>
+            <div className="footer-contact-links">
+              <a className="footer-email" href={'mailto:' + contactEmail}><Mail aria-hidden="true" />{contactEmail}</a>
+              <a className="footer-site" href={siteUrl}>www.gapinter.org</a>
+            </div>
           </div>
           <div className="footer-bottom">
             <p>{t.copyright}</p>

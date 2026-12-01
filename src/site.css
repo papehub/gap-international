@@ -136,7 +136,6 @@ button { cursor: pointer; }
 .editorial-list .item-number { color: var(--wine); font-variant-numeric: tabular-nums; font-size: .9rem; font-weight: 650; }
 .editorial-list h3, .impact-mission h3 { font-family: var(--serif); font-weight: 650; line-height: 1.16; letter-spacing: -.035em; font-size: clamp(1.45rem, 2.25vw, 2.45rem); }
 .editorial-list p, .impact-mission p { color: var(--muted); margin-top: .55rem; line-height: 1.55; }
-.impact-mission img { width: min(100%, 378px); height: auto; margin-top: 1.25rem; }
 
 .contact { background: var(--wine); color: var(--paper); }
 .contact-layout { display: grid; grid-template-columns: minmax(0, 1.13fr) minmax(0, 1fr); align-items: center; padding-block: var(--section-space); }
@@ -151,6 +150,8 @@ button { cursor: pointer; }
 .footer .brand { width: clamp(165px, 18vw, 248px); }
 .footer nav { display: flex; flex-wrap: wrap; gap: 0 clamp(.65rem, 1.2vw, 1.5rem); }
 .footer a { font-size: .9375rem; }
+.footer-contact-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; }
+.footer-site { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: .2em; }
 .footer-email { display: inline-flex; align-items: center; min-height: 44px; gap: .5rem; overflow-wrap: anywhere; }
 .footer-email svg { width: 18px; flex: none; }
 .footer-bottom { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .3rem 1.2rem; border-top: 1px solid var(--line); padding-block: .55rem; color: var(--muted); }
@@ -220,7 +221,7 @@ button { cursor: pointer; }
 }
 
 .expertise-intro {
-  padding-block: clamp(32px, 6vw, 92px);
+  padding-block: clamp(32px, 5.25vw, 80px);
   border-bottom: 1px solid var(--line);
 }
 .expertise-intro h1 {
@@ -237,7 +238,7 @@ button { cursor: pointer; }
   color: var(--muted);
   font-size: clamp(1.08rem, 1.75vw, 1.5rem);
   line-height: 1.55;
-  max-width: 49ch;
+  max-width: 56ch;
 }
 .expertise-body {
   display: grid;
@@ -295,7 +296,7 @@ button { cursor: pointer; }
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
   gap: clamp(20px, 5vw, 76px);
-  padding-block: clamp(26px, 4vw, 58px);
+  padding-block: clamp(26px, 3.5vw, 52px);
   border-bottom: 1px solid var(--line);
 }
 .editorial-article-row h2 {
@@ -311,8 +312,9 @@ button { cursor: pointer; }
   font-size: clamp(1rem, 1.3vw, 1.2rem);
   line-height: 1.65;
 }
-.editorial-philosophy h2 { color: var(--wine); }
-.impact-mission figcaption { color: var(--muted); font-size: .875rem; margin-top: .45rem; }
+.editorial-philosophy h2, .editorial-emphasis h2 { color: var(--wine); }
+.editorial-emphasis h2 { border-inline-start: 2px solid var(--wine); padding-inline-start: .65em; }
+.impact-record h2 { font-size: clamp(1.25rem, 2vw, 1.95rem); }
 
 @media (max-width: 700px) {
   .editorial-article-row { grid-template-columns: minmax(0, 1fr); gap: .8rem; }

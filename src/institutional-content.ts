@@ -5,6 +5,7 @@ import type { Language } from './content'
 type Section = {
   heading: string
   text: string
+  emphasis?: boolean
 }
 
 type EditorialContent = {
@@ -14,7 +15,7 @@ type EditorialContent = {
   sections: Section[]
 }
 
-export const about = {
+export const about: Record<Language, EditorialContent> = {
   en: {
     title: aboutSummary.title,
     descriptor: 'Strategy · Technology · Education',
@@ -69,9 +70,11 @@ export const about = {
       },
     ],
   },
-} satisfies Record<Language, EditorialContent>
+}
 
-export const impact = {
+type ImpactContent = EditorialContent & { activityNote: Section }
+
+export const impact: Record<Language, ImpactContent> = {
   en: {
     title: impactSummary.title,
     intro: impactSummary.intro,
@@ -86,13 +89,14 @@ export const impact = {
       },
       {
         heading: 'Community engagement',
+        emphasis: true,
         text: 'We welcome conversations with educators and community organizations about local learning needs. A workshop or pilot could be developed once priorities, roles and resources are agreed.',
       },
-      {
-        heading: 'Documented activities',
-        text: 'We will share accounts of individual activities once their scope and supporting evidence have been reviewed and any necessary permissions are in place.',
-      },
     ],
+    activityNote: {
+      heading: 'Documented activities',
+      text: 'We will share accounts of individual activities once their scope and supporting evidence have been reviewed and any necessary permissions are in place.',
+    },
   },
   fr: {
     title: copy.fr.impactTitle,
@@ -108,12 +112,13 @@ export const impact = {
       },
       {
         heading: 'Engagement communautaire',
+        emphasis: true,
         text: 'Nous souhaitons échanger avec les acteurs éducatifs et associatifs sur les besoins locaux de formation. Un atelier ou un projet pilote pourrait être conçu après accord sur les priorités, les rôles et les moyens.',
       },
-      {
-        heading: 'Activités documentées',
-        text: 'Nous présenterons des activités précises après examen de leur périmètre et des éléments qui les documentent, et après obtention des autorisations nécessaires.',
-      },
     ],
+    activityNote: {
+      heading: 'Activités documentées',
+      text: 'Nous présenterons des activités précises après examen de leur périmètre et des éléments qui les documentent, et après obtention des autorisations nécessaires.',
+    },
   },
-} satisfies Record<Language, EditorialContent>
+}

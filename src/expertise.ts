@@ -1,4 +1,5 @@
 import { copy } from './content'
+import { pageHead } from './page-head'
 
 export const expertiseKeys = ['advisory', 'development', 'community'] as const
 export type Expertise = (typeof expertiseKeys)[number]
@@ -118,5 +119,5 @@ export const expertiseCopy = {
 
 export function expertiseHead(key: Expertise) {
   const [title] = copy.en.expertise[expertiseKeys.indexOf(key)]
-  return { meta: [{ title: `${title} | GAP International` }, { name: 'description', content: expertiseCopy.en.details[key].intro }] }
+  return pageHead(`/expertise/${key}`, `${title} | GAP International`, expertiseCopy.en.details[key].intro)
 }
