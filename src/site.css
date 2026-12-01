@@ -336,3 +336,20 @@ button { cursor: pointer; }
 .resource-list .resource-access, .resource-research .resource-notice { font-size: .9375rem; }
 .resource-links { display: flex; flex-wrap: wrap; column-gap: 1.2rem; }
 .resource-research > * + * { margin-top: 1rem; }
+
+.footer-bottom .footer-policy {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: .8125rem;
+}
+.footer-policy:hover { text-decoration: underline; text-underline-offset: .2em; }
+.registration-details > div {
+  padding-block: .65rem;
+  border-bottom: 1px solid var(--line);
+}
+.registration-details > div:first-child { padding-top: 0; }
+.registration-details dt { font-weight: 650; }
+.registration-details dd { color: var(--muted); overflow-wrap: anywhere; }
+.compliance-copy p + p { margin-top: .85rem; }
+.inquiry-policy { justify-self: start; font-size: .875rem; }

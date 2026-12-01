@@ -96,10 +96,14 @@ export function SiteLayout({ children }: { children: ReactNode }) {
     }
   }
 
+  function currentPage(path: string) {
+    return { 'aria-current': pathname.replace(/\/$/, '') === path ? 'page' as const : undefined }
+  }
+
   function navigation(mobile = false) {
     return navigationTargets.map((target, index) => {
       if ('path' in target) {
-        return <a key={target.path} href={target.path} aria-current={pathname.replace(/\/$/, '') === target.path ? 'page' : undefined}>
+        return <a key={target.path} href={target.path} {...currentPage(target.path)}>
           {t.nav[index]}{mobile && <ArrowRight size={18} aria-hidden="true" />}
         </a>
       }
@@ -166,6 +170,8 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             <div>
               <Button type="button" variant="link" onClick={(event) => consult(event, t.deck, 3)}>{t.deck}</Button>
               <Button type="button" variant="link" onClick={(event) => consult(event, t.partnerInquiry, 3)}>{t.partnerInquiry}</Button>
+              <a className="footer-policy" href="/legal" {...currentPage('/legal')}>{t.legalNotice}</a>
+              <a className="footer-policy" href="/privacy" {...currentPage('/privacy')}>{t.privacyPolicy}</a>
               {t.legal.map((label, index) => <Button key={label} type="button" variant="link"
                 onClick={(event) => show(event, { type: 'legal', index })}>{label}</Button>)}
             </div>
@@ -240,6 +246,7 @@ function InquiryForm({ language, subject, initialTopic }: { language: Language; 
         </Select>
       </div>
       <label className="wide">{t.message}<Textarea name="message" rows={4} required maxLength={1200} placeholder={t.placeholders[3]} /></label>
+      <a className="wide editorial-link inquiry-policy" href="/privacy">{t.privacyPolicy}</a>
       <Button className="wide inquiry-submit" type="submit">{t.draft}</Button>
       <a ref={emailLink} hidden tabIndex={-1} />
       {draft && <div className="draft wide">
