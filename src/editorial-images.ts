@@ -224,14 +224,14 @@ export const editorialImages = {
     ],
     "illustration": false
   },
-  "science-03-balloon": {
+  "science-foaming-experiment": {
     "alt": {
-      "en": "Child exploring a science experiment with a balloon",
-      "fr": "Enfant réalisant une expérience avec un ballon"
+      "en": "Boy in safety goggles observing a foaming science experiment",
+      "fr": "Garçon portant des lunettes de protection et observant une réaction moussante"
     },
     "caption": {
-      "en": "Experimenting with a balloon",
-      "fr": "Expérimenter avec un ballon"
+      "en": "Observing a foaming reaction",
+      "fr": "Observer une réaction moussante"
     },
     "variants": [
       [

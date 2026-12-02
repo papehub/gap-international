@@ -80,7 +80,7 @@ export function ExpertisePage({ area }: { area: Expertise }) {
           <div className="science-photos">
             <EditorialImage image="science-01-measuring" language={language}
               sizes="(max-width: 420px) calc((100vw - 56px) / 2), 235px" />
-            <EditorialImage image="science-03-balloon" language={language}
+            <EditorialImage image="science-foaming-experiment" language={language}
               sizes="(max-width: 420px) calc((100vw - 56px) / 2), 235px" />
           </div>
         </section>
