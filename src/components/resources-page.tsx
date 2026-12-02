@@ -24,7 +24,7 @@ export function ResourcesPage() {
 
   return (
     <main className="shell resources-page" id="main" tabIndex={-1}>
-      <header className="expertise-intro">
+      <header className="expertise-intro concept-backdrop concept-technology">
         <h1>{t.title}</h1>
         <p>{t.intro}</p>
       </header>
@@ -81,7 +81,10 @@ export function ResourcesPage() {
 function ResourceEntry({ entry }: { entry: Resource }) {
   return (
     <>
-      <h3>{entry.name}</h3>
+      <h3 className={entry.mark ? 'resource-name' : undefined}>
+        {entry.mark && <img src={`/images/platforms/${entry.mark}.webp`} alt="" width={32} height={32} loading="lazy" />}
+        {entry.name}
+      </h3>
       <p>{entry.description}</p>
       {entry.access && <p className="resource-access">{entry.access}</p>}
       <ul className="resource-links">

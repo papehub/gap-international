@@ -149,31 +149,6 @@ export const editorialImages = {
     ],
     "illustration": false
   },
-  "impact-community-environment": {
-    "alt": {
-      "en": "Community volunteers planting a tree together",
-      "fr": "Des bénévoles plantent un arbre ensemble"
-    },
-    "caption": {
-      "en": "A vision for healthier, more sustainable communities",
-      "fr": "Une vision de communautés plus saines et durables"
-    },
-    "variants": [
-      [
-        480,
-        270
-      ],
-      [
-        768,
-        432
-      ],
-      [
-        1200,
-        675
-      ]
-    ],
-    "illustration": true
-  },
   "about-community-dialogue": {
     "alt": {
       "en": "Four adults talking in a school courtyard",

@@ -1,7 +1,7 @@
 import { copy } from './content'
 
 export const aboutSummary = {
-  title: 'Professional expertise. Human purpose.',
+  title: 'Professional expertise, human purpose',
   intro: 'GAP International brings together international professional experience, strategic advisory, technology and education to help organizations, individuals and communities strengthen their capabilities, expand opportunities and achieve sustainable progress.',
 }
 

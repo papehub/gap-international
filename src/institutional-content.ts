@@ -44,7 +44,7 @@ export const about: Record<Language, EditorialContent> = {
     ],
   },
   fr: {
-    title: 'Une expertise professionnelle. Une vocation humaine.',
+    title: 'Une expertise professionnelle, une vocation humaine',
     descriptor: 'Stratégie · Technologie · Éducation',
     intro: 'GAP International conjugue expérience professionnelle internationale, conseil stratégique, technologie et éducation pour accompagner les organisations, les individus et les communautés dans le renforcement de leurs capacités, l’élargissement de leurs opportunités et leur développement durable.',
     sections: [

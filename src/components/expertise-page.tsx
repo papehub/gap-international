@@ -34,14 +34,13 @@ export function ExpertisePage({ area }: { area: Expertise }) {
       <div className="expertise-body">
         <section aria-labelledby="scope-title">
           <h2 id="scope-title">{t.services}</h2>
-          <ol className="editorial-list">
-            {detail.services.map(([name, description], index) => (
+          <ul className="editorial-list" role="list">
+            {detail.services.map(([name, description]) => (
               <li key={name}>
-                <span className="item-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
                 <div><h3>{name}</h3><p>{description}</p></div>
               </li>
             ))}
-          </ol>
+          </ul>
         </section>
 
         <div className="expertise-details">

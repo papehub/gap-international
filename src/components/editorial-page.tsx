@@ -11,7 +11,7 @@ export function EditorialPage({ page }: { page: 'about' | 'impact' }) {
 
   return (
     <main className="shell" id="main" tabIndex={-1}>
-      <header className="expertise-intro">
+      <header className={page === 'about' ? 'expertise-intro concept-backdrop concept-bridge' : 'expertise-intro'}>
         {page === 'about' && <p className="kicker editorial-descriptor">{about[language].descriptor}</p>}
         <h1>{content.title}</h1>
         <p>{content.intro}</p>
@@ -44,8 +44,9 @@ export function EditorialPage({ page }: { page: 'about' | 'impact' }) {
         {page === 'impact' && (
           <section className="editorial-article-row" aria-labelledby="impact-vision">
             <h2 id="impact-vision">{language === 'fr' ? 'Notre vision' : 'Our vision'}</h2>
-            <EditorialImage image="impact-community-environment" language={language}
-              sizes="(max-width: 700px) calc(100vw - 44px), 620px" />
+            <p>{language === 'fr'
+              ? 'Nous aspirons à des communautés plus saines et plus durables, où chacun peut apprendre, agir et contribuer aux solutions locales.'
+              : 'We envision healthier, more sustainable communities where everyone can learn, take part and contribute to local solutions.'}</p>
           </section>
         )}
         {page === 'impact' && (

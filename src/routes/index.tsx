@@ -49,10 +49,9 @@ function Home() {
       <section className="shell" id="expertise" tabIndex={-1} aria-labelledby="expertise-title">
         <div className="editorial-grid">
           <SectionHeading id="expertise-title" title={t.expertiseTitle} description={t.expertiseIntro} />
-          <ol className="editorial-list">
+          <ul className="editorial-list" role="list">
             {t.expertise.map(([title, description, link], index) => (
               <li key={title}>
-                <span className="item-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
                 <div>
                   <h3>{title}</h3>
                   <p>{description}</p>
@@ -60,7 +59,7 @@ function Home() {
                 </div>
               </li>
             ))}
-          </ol>
+          </ul>
         </div>
       </section>
 
@@ -72,8 +71,8 @@ function Home() {
               sizes="(max-width: 700px) calc(100vw - 44px), 540px" />
           </div>
           <ol className="editorial-list">
-            {t.phases.map(([title, description], index) => (
-              <li key={index}><span className="item-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><div><h3>{title}</h3><p>{description}</p></div></li>
+            {t.phases.map(([title, description]) => (
+              <li key={title}><div><h3>{title}</h3><p>{description}</p></div></li>
             ))}
           </ol>
         </div>
