@@ -358,7 +358,7 @@ button { cursor: pointer; }
 .editorial-image figcaption { margin-top: .5rem; color: var(--muted); font-size: .875rem; line-height: 1.5; }
 .editorial-image figcaption span { color: var(--wine); font-weight: 650; }
 .editorial-image.hero-photo img { margin-bottom: 0; }
-.approach-intro .editorial-image, .impact-record .editorial-image { margin-top: 1.5rem; }
+.approach-intro .editorial-image { margin-top: 1.5rem; }
 .expertise-details .editorial-image { max-width: 400px; }
 .expertise-details .editorial-image img { width: 100%; }
 .editorial-article > .editorial-image { max-width: 680px; padding-block: 2rem; border-bottom: 1px solid var(--line); }
@@ -386,4 +386,20 @@ button { cursor: pointer; }
 .concept-technology { --concept-image: url('/images/concepts/technology-without-borders.webp'); }
 @media (max-width: 700px) {
   .concept-backdrop::before { inset-inline-start: 12%; opacity: .16; }
+}
+
+.science-feature, .lab-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  align-items: start;
+  gap: clamp(1rem, 3vw, 2.75rem);
+  max-width: 74rem;
+  padding-block: clamp(1.75rem, 4vw, 3.75rem);
+}
+.science-feature { border-top: 1px solid var(--line); }
+.lab-feature { border-bottom: 1px solid var(--line); }
+.science-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 235px)); gap: clamp(.75rem, 2vw, 1.5rem); }
+.lab-feature .editorial-image { max-width: 680px; }
+@media (max-width: 700px) {
+  .science-feature, .lab-feature { grid-template-columns: minmax(0, 1fr); }
 }

@@ -7,7 +7,7 @@ import type { Expertise } from '@/expertise'
 const expertiseImages = {
   advisory: 'advisory-industrial-planning',
   development: 'professional-coaching',
-  community: 'community-digital-learning',
+  community: 'community-workshop-lounge',
 } as const
 
 const brochures = {
@@ -68,6 +68,23 @@ export function ExpertisePage({ area }: { area: Expertise }) {
           )}
         </div>
       </div>
+
+      {area === 'community' && (
+        <section className="science-feature" aria-labelledby="science-title">
+          <div className="section-heading">
+            <h2 id="science-title">{language === 'fr' ? 'La curiosité n’a pas d’âge' : 'Curiosity has no age'}</h2>
+            <p className="section-intro">{language === 'fr'
+              ? 'Des sciences concrètes à la maison, apprendre en faisant'
+              : 'Hands-on science at home, learning by doing'}</p>
+          </div>
+          <div className="science-photos">
+            <EditorialImage image="science-01-measuring" language={language}
+              sizes="(max-width: 420px) calc((100vw - 56px) / 2), 235px" />
+            <EditorialImage image="science-03-balloon" language={language}
+              sizes="(max-width: 420px) calc((100vw - 56px) / 2), 235px" />
+          </div>
+        </section>
+      )}
 
       <div className="expertise-contact">
         <button type="button" className="editorial-link" onClick={(event) => consult(event, title, topic)}>

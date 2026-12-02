@@ -126,12 +126,12 @@ export const editorialImages = {
   },
   "impact-school-lab": {
     "alt": {
-      "en": "Rows of desktop computers and desks in a school laboratory",
-      "fr": "Des rangées d’ordinateurs et de tables dans une salle informatique scolaire"
+      "en": "Desktop computers arranged on desks in a school computer laboratory",
+      "fr": "Ordinateurs de bureau disposés sur des tables dans une salle informatique scolaire"
     },
     "caption": {
-      "en": "A local school computer laboratory",
-      "fr": "Une salle informatique dans un établissement scolaire local"
+      "en": "Preparing equipment for digital learning",
+      "fr": "Préparer le matériel pour l’apprentissage numérique"
     },
     "variants": [
       [
@@ -173,5 +173,80 @@ export const editorialImages = {
       ]
     ],
     "illustration": true
+  },
+  "community-workshop-lounge": {
+    "alt": {
+      "en": "Participants attending a small digital learning workshop",
+      "fr": "Participants à un atelier de formation numérique en petit groupe"
+    },
+    "caption": {
+      "en": "Practical digital learning in a small group (privacy-edited image)",
+      "fr": "Apprentissage numérique en petit groupe (image retouchée pour préserver la vie privée)"
+    },
+    "variants": [
+      [
+        480,
+        360
+      ],
+      [
+        768,
+        576
+      ],
+      [
+        1440,
+        1080
+      ]
+    ],
+    "illustration": false
+  },
+  "science-01-measuring": {
+    "alt": {
+      "en": "Child using a measuring cup and science kit",
+      "fr": "Enfant utilisant un gobelet doseur et un kit scientifique"
+    },
+    "caption": {
+      "en": "Measuring with a science kit",
+      "fr": "Mesurer avec un kit scientifique"
+    },
+    "variants": [
+      [
+        360,
+        771
+      ],
+      [
+        640,
+        1371
+      ],
+      [
+        900,
+        1928
+      ]
+    ],
+    "illustration": false
+  },
+  "science-03-balloon": {
+    "alt": {
+      "en": "Child exploring a science experiment with a balloon",
+      "fr": "Enfant réalisant une expérience avec un ballon"
+    },
+    "caption": {
+      "en": "Experimenting with a balloon",
+      "fr": "Expérimenter avec un ballon"
+    },
+    "variants": [
+      [
+        360,
+        771
+      ],
+      [
+        640,
+        1371
+      ],
+      [
+        900,
+        1928
+      ]
+    ],
+    "illustration": false
   }
 } as const

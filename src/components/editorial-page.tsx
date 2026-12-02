@@ -16,6 +16,15 @@ export function EditorialPage({ page }: { page: 'about' | 'impact' }) {
         <h1>{content.title}</h1>
         <p>{content.intro}</p>
       </header>
+      {activityNote && (
+        <section className="lab-feature" aria-labelledby="lab-title">
+          <div className="section-heading">
+            <h2 id="lab-title">{language === 'fr' ? 'Une salle informatique scolaire' : 'A school computer lab'}</h2>
+          </div>
+          <EditorialImage image="impact-school-lab" language={language}
+            sizes="(max-width: 700px) calc(100vw - 44px), 680px" />
+        </section>
+      )}
       <div className="editorial-article">
         {page === 'about' && (
           <EditorialImage image="about-community-dialogue" language={language}
@@ -30,11 +39,7 @@ export function EditorialPage({ page }: { page: 'about' | 'impact' }) {
         {activityNote && (
           <section className="editorial-article-row impact-record" aria-labelledby="impact-record">
             <h2 id="impact-record">{activityNote.heading}</h2>
-            <div>
-              <p>{activityNote.text}</p>
-              <EditorialImage image="impact-school-lab" language={language}
-                sizes="(max-width: 700px) calc(100vw - 44px), 620px" />
-            </div>
+            <p>{activityNote.text}</p>
           </section>
         )}
         <section className="editorial-article-row editorial-philosophy" aria-labelledby="editorial-philosophy">
