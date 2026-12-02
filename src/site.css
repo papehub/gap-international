@@ -353,3 +353,17 @@ button { cursor: pointer; }
 .registration-details dd { color: var(--muted); overflow-wrap: anywhere; }
 .compliance-copy p + p { margin-top: .85rem; }
 .inquiry-policy { justify-self: start; font-size: .875rem; }
+
+.editorial-image img { display: block; width: 100%; height: auto; }
+.editorial-image figcaption { margin-top: .5rem; color: var(--muted); font-size: .875rem; line-height: 1.5; }
+.editorial-image figcaption span { color: var(--wine); font-weight: 650; }
+.editorial-image.hero-photo img { margin-bottom: 0; }
+.approach-intro .editorial-image, .impact-record .editorial-image { margin-top: 1.5rem; }
+.expertise-details .editorial-image { max-width: 400px; }
+.expertise-details .editorial-image img { width: 100%; }
+.editorial-article > .editorial-image { max-width: 680px; padding-block: 2rem; border-bottom: 1px solid var(--line); }
+.visual-note { max-width: 70ch; padding-block: 1.5rem; color: var(--muted); font-size: .875rem; }
+.workshop-summary ul { list-style: disc; padding-inline-start: 1.25rem; margin-block: .75rem; }
+@media (max-width: 700px) {
+  .editorial-image.hero-photo { margin-bottom: 1.5rem; }
+}

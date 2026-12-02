@@ -1,9 +1,14 @@
+import { EditorialImage } from '@/components/editorial-image'
 import { ArrowRight } from 'lucide-react'
 import { useSite } from '@/components/site-layout'
 import { copy } from '@/content'
 import { expertiseCopy, expertiseKeys } from '@/expertise'
 import type { Expertise } from '@/expertise'
-import workshop from '@/assets/gap-workshop.webp'
+const expertiseImages = {
+  advisory: 'advisory-industrial-planning',
+  development: 'professional-coaching',
+  community: 'community-digital-learning',
+} as const
 
 const brochures = {
   advisory: { en: '/gap-advisory-en.png', fr: '/gap-advisory-fr.png' },
@@ -48,12 +53,7 @@ export function ExpertisePage({ area }: { area: Expertise }) {
             <h2 id="format-title">{t.format}</h2>
             <p>{detail.format}</p>
           </section>
-          {area === 'development' && (
-            <figure>
-              <img src={workshop} alt="" width={378} height={232} loading="lazy" />
-              <figcaption>{t.caption}</figcaption>
-            </figure>
-          )}
+          <EditorialImage image={expertiseImages[area]} language={language} sizes="(max-width: 450px) calc(100vw - 44px), 400px" />
           <section aria-labelledby="deliverables-title">
             <h2 id="deliverables-title">{t.deliverables}</h2>
             <ul>{detail.deliverables.map((item) => <li key={item}>{item}</li>)}</ul>

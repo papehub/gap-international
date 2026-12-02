@@ -1,3 +1,4 @@
+import { EditorialImage } from '@/components/editorial-image'
 import { createFileRoute } from '@tanstack/react-router'
 import { ArrowRight } from 'lucide-react'
 import { useEffect } from 'react'
@@ -5,8 +6,6 @@ import { Button } from '@/components/ui/button'
 import { useSite } from '@/components/site-layout'
 import { expertisePaths } from '../expertise'
 import { copy } from '../content'
-import collaboration from '../assets/gap-collaboration.webp'
-import collaborationMobile from '../assets/gap-collaboration-mobile.webp'
 import { pageHead } from '@/page-head'
 
 export const Route = createFileRoute('/')({
@@ -43,10 +42,8 @@ function Home() {
             <a href="#approach" className="editorial-link">{t.openingLink}<ArrowRight size={16} aria-hidden="true" /></a>
           </div>
         </div>
-        <picture className="hero-photo">
-          <source media="(max-width: 900px)" srcSet={collaborationMobile} width={779} height={565} />
-          <img src={collaboration} alt={t.heroImage} width={1081} height={565} fetchPriority="high" />
-        </picture>
+        <EditorialImage image="home-global-strategy" language={language}
+          sizes="(max-width: 700px) calc(100vw - 44px), (max-width: 1680px) 50vw, 820px" hero />
       </section>
 
       <section className="shell" id="expertise" tabIndex={-1} aria-labelledby="expertise-title">
@@ -69,7 +66,11 @@ function Home() {
 
       <section className="shell" id="approach" tabIndex={-1} aria-labelledby="approach-title">
         <div className="editorial-grid approach">
-          <SectionHeading id="approach-title" label={t.approachLabel} title={t.approachTitle} description={t.approachIntro} />
+          <div className="approach-intro">
+            <SectionHeading id="approach-title" label={t.approachLabel} title={t.approachTitle} description={t.approachIntro} />
+            <EditorialImage image="approach-field-planning" language={language}
+              sizes="(max-width: 700px) calc(100vw - 44px), 540px" />
+          </div>
           <ol className="editorial-list">
             {t.phases.map(([title, description], index) => (
               <li key={index}><span className="item-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><div><h3>{title}</h3><p>{description}</p></div></li>

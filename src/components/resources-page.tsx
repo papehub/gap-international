@@ -2,9 +2,25 @@ import { useSite } from '@/components/site-layout'
 import { resources } from '@/resource-content'
 import type { Resource } from '@/resource-content'
 
+const workshops = {
+  en: {
+    title: 'Practical workshops',
+    description: 'Tell us which skills you’d like to develop through hands-on learning.',
+    topics: ['Practical AI and digital skills', 'Everyday productivity', 'Learning in English and French'],
+    action: 'Express interest',
+  },
+  fr: {
+    title: 'Ateliers pratiques',
+    description: 'Dites-nous quelles compétences vous souhaitez développer par la pratique.',
+    topics: ['IA appliquée et compétences numériques', 'Productivité au quotidien', 'Apprentissage en français et en anglais'],
+    action: 'Manifester votre intérêt',
+  },
+}
+
 export function ResourcesPage() {
-  const { language } = useSite()
+  const { language, consult } = useSite()
   const t = resources[language]
+  const workshop = workshops[language]
 
   return (
     <main className="shell resources-page" id="main" tabIndex={-1}>
@@ -19,6 +35,15 @@ export function ResourcesPage() {
           <ul className="resource-list">
             {t.learning.map((entry) => <li key={entry.name}><ResourceEntry entry={entry} /></li>)}
           </ul>
+        </section>
+
+        <section className="editorial-article-row" aria-labelledby="workshop-title">
+          <h2 id="workshop-title">{workshop.title}</h2>
+          <div className="workshop-summary">
+            <p>{workshop.description}</p>
+            <ul>{workshop.topics.map((topic) => <li key={topic}>{topic}</li>)}</ul>
+            <button type="button" className="editorial-link" onClick={(event) => consult(event, workshop.title, 1)}>{workshop.action}</button>
+          </div>
         </section>
 
         <section className="editorial-article-row" aria-labelledby="research-title">
