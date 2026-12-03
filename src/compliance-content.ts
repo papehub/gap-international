@@ -16,6 +16,7 @@ const registration = {
   telephone: '+221 77 303 5866',
 }
 const host = 'Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107'
+const hostTelephone = '+1 650 319 8930'
 const operator = `${registration.proprietor}, trading as ${registration.name} (GAP International)`
 const operatorFr = `${registration.proprietor}, exploitant sous le nom commercial ${registration.name} (GAP International)`
 
@@ -39,20 +40,17 @@ export const compliance: Record<Language, {
             ['Registered commercial name', registration.name],
             ['Registered acronym', registration.acronym],
             ['Registered proprietor', registration.proprietor],
+            ['Publication director', registration.proprietor],
             ['Legal form', 'Sole proprietorship'],
             ['Registered business telephone', registration.telephone],
-            ['Registered establishment', 'Keur Guilaye, Commune de Keur Moussa, Thiès, Senegal'],
+            ['Registered establishment and proprietor’s domicile', 'Keur Guilaye, Commune de Keur Moussa, Thiès, Senegal'],
             ['RCCM', `${registration.rccm} · registered 13 December 2024`],
             ['NINEA', `${registration.ninea} · registered 19 December 2024`],
           ],
         },
         {
           heading: 'Hosting',
-          paragraphs: [`${host}, United States. Cloudflare Pages hosts the V4 preview and is the planned host for the public website. The applicable contracting entity and hosting telephone are pending confirmation.`],
-        },
-        {
-          heading: 'Publication details pending confirmation',
-          paragraphs: ['Before publication, confirm the address that satisfies the proprietor domicile requirement, and the publication director and editorial contact as applicable. The registration address above identifies the establishment.'],
+          paragraphs: [`${host}, United States. Cloudflare Pages is the hosting service for this release. Telephone: ${hostTelephone}.`],
         },
       ],
     },
@@ -80,7 +78,7 @@ export const compliance: Record<Language, {
         },
         {
           heading: 'Retention and deletion',
-          paragraphs: ['The proposed retention period is 12 months after the last contact for inquiries that do not lead to a client engagement, subject to owner confirmation and applicable law. Confirm deletion procedures, backup expiry and separate retention periods for client records and technical logs before publication.'],
+          paragraphs: ['GAP retains inquiries that do not lead to a client engagement for 12 months after the last contact, unless applicable law requires longer retention. Confirm deletion procedures, backup expiry and separate retention periods for client records and technical logs before publication.'],
         },
         {
           heading: 'International processing',
@@ -107,20 +105,17 @@ export const compliance: Record<Language, {
             ['Nom commercial enregistré', registration.name],
             ['Sigle enregistré', registration.acronym],
             ['Exploitant enregistré', registration.proprietor],
+            ['Directeur de la publication', registration.proprietor],
             ['Forme juridique', 'Entreprise individuelle'],
             ['Téléphone professionnel enregistré', registration.telephone],
-            ['Établissement enregistré', 'Keur Guilaye, Commune de Keur Moussa, Thiès, Sénégal'],
+            ['Établissement enregistré et domicile de l’exploitant', 'Keur Guilaye, Commune de Keur Moussa, Thiès, Sénégal'],
             ['RCCM', `${registration.rccm} · immatriculé le 13 décembre 2024`],
             ['NINEA', `${registration.ninea} · enregistré le 19 décembre 2024`],
           ],
         },
         {
           heading: 'Hébergement',
-          paragraphs: [`${host}, États-Unis. Cloudflare Pages héberge la préversion V4 et est l’hébergeur prévu pour le site public. L’entité contractante et le numéro de téléphone de l’hébergeur restent à confirmer.`],
-        },
-        {
-          heading: 'Informations à confirmer avant publication',
-          paragraphs: ['Confirmer l’adresse à publier au titre du domicile de l’exploitant, ainsi que le nom du directeur de la publication et, le cas échéant, du responsable de la rédaction. L’adresse ci-dessus désigne l’établissement enregistré.'],
+          paragraphs: [`${host}, États-Unis. Cloudflare Pages est le service d’hébergement de cette version. Téléphone : ${hostTelephone}.`],
         },
       ],
     },
@@ -148,7 +143,7 @@ export const compliance: Record<Language, {
         },
         {
           heading: 'Conservation et suppression',
-          paragraphs: ['Une durée de 12 mois après le dernier contact est proposée pour les demandes qui ne débouchent pas sur une relation client, sous réserve de validation et des obligations applicables. Confirmer les procédures de suppression, le délai d’expiration des sauvegardes et les durées propres aux dossiers clients et aux journaux techniques avant publication.'],
+          paragraphs: ['GAP conserve pendant 12 mois après le dernier contact les demandes qui ne débouchent pas sur une relation client, sauf obligation légale de conservation plus longue. Confirmer les procédures de suppression, le délai d’expiration des sauvegardes et les durées propres aux dossiers clients et aux journaux techniques avant publication.'],
         },
         {
           heading: 'Traitements hors du Sénégal',
