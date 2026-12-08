@@ -42,7 +42,7 @@ function Home() {
             <a href="#approach" className="editorial-link">{t.openingLink}<ArrowRight size={16} aria-hidden="true" /></a>
           </div>
         </div>
-        <EditorialImage image="home-global-strategy" language={language}
+        <EditorialImage image="home-workspace" language={language}
           sizes="(max-width: 700px) calc(100vw - 44px), (max-width: 1680px) 50vw, 820px" hero />
       </section>
 
