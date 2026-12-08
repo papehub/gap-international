@@ -10,33 +10,141 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as ImpactRouteImport } from './routes/impact'
+import { Route as LegalRouteImport } from './routes/legal'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ResourcesRouteImport } from './routes/resources'
+import { Route as ExpertiseAdvisoryRouteImport } from './routes/expertise/advisory'
+import { Route as ExpertiseCommunityRouteImport } from './routes/expertise/community'
+import { Route as ExpertiseDevelopmentRouteImport } from './routes/expertise/development'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImpactRoute = ImpactRouteImport.update({
+  id: '/impact',
+  path: '/impact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LegalRoute = LegalRouteImport.update({
+  id: '/legal',
+  path: '/legal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResourcesRoute = ResourcesRouteImport.update({
+  id: '/resources',
+  path: '/resources',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExpertiseAdvisoryRoute = ExpertiseAdvisoryRouteImport.update({
+  id: '/expertise/advisory',
+  path: '/expertise/advisory',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExpertiseCommunityRoute = ExpertiseCommunityRouteImport.update({
+  id: '/expertise/community',
+  path: '/expertise/community',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExpertiseDevelopmentRoute = ExpertiseDevelopmentRouteImport.update({
+  id: '/expertise/development',
+  path: '/expertise/development',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/impact': typeof ImpactRoute
+  '/legal': typeof LegalRoute
+  '/privacy': typeof PrivacyRoute
+  '/resources': typeof ResourcesRoute
+  '/expertise/advisory': typeof ExpertiseAdvisoryRoute
+  '/expertise/community': typeof ExpertiseCommunityRoute
+  '/expertise/development': typeof ExpertiseDevelopmentRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/impact': typeof ImpactRoute
+  '/legal': typeof LegalRoute
+  '/privacy': typeof PrivacyRoute
+  '/resources': typeof ResourcesRoute
+  '/expertise/advisory': typeof ExpertiseAdvisoryRoute
+  '/expertise/community': typeof ExpertiseCommunityRoute
+  '/expertise/development': typeof ExpertiseDevelopmentRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/impact': typeof ImpactRoute
+  '/legal': typeof LegalRoute
+  '/privacy': typeof PrivacyRoute
+  '/resources': typeof ResourcesRoute
+  '/expertise/advisory': typeof ExpertiseAdvisoryRoute
+  '/expertise/community': typeof ExpertiseCommunityRoute
+  '/expertise/development': typeof ExpertiseDevelopmentRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/impact'
+    | '/legal'
+    | '/privacy'
+    | '/resources'
+    | '/expertise/advisory'
+    | '/expertise/community'
+    | '/expertise/development'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/impact'
+    | '/legal'
+    | '/privacy'
+    | '/resources'
+    | '/expertise/advisory'
+    | '/expertise/community'
+    | '/expertise/development'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/impact'
+    | '/legal'
+    | '/privacy'
+    | '/resources'
+    | '/expertise/advisory'
+    | '/expertise/community'
+    | '/expertise/development'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  ImpactRoute: typeof ImpactRoute
+  LegalRoute: typeof LegalRoute
+  PrivacyRoute: typeof PrivacyRoute
+  ResourcesRoute: typeof ResourcesRoute
+  ExpertiseAdvisoryRoute: typeof ExpertiseAdvisoryRoute
+  ExpertiseCommunityRoute: typeof ExpertiseCommunityRoute
+  ExpertiseDevelopmentRoute: typeof ExpertiseDevelopmentRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +156,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/impact': {
+      id: '/impact'
+      path: '/impact'
+      fullPath: '/impact'
+      preLoaderRoute: typeof ImpactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/legal': {
+      id: '/legal'
+      path: '/legal'
+      fullPath: '/legal'
+      preLoaderRoute: typeof LegalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources': {
+      id: '/resources'
+      path: '/resources'
+      fullPath: '/resources'
+      preLoaderRoute: typeof ResourcesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/expertise/advisory': {
+      id: '/expertise/advisory'
+      path: '/expertise/advisory'
+      fullPath: '/expertise/advisory'
+      preLoaderRoute: typeof ExpertiseAdvisoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/expertise/community': {
+      id: '/expertise/community'
+      path: '/expertise/community'
+      fullPath: '/expertise/community'
+      preLoaderRoute: typeof ExpertiseCommunityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/expertise/development': {
+      id: '/expertise/development'
+      path: '/expertise/development'
+      fullPath: '/expertise/development'
+      preLoaderRoute: typeof ExpertiseDevelopmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  ImpactRoute: ImpactRoute,
+  LegalRoute: LegalRoute,
+  PrivacyRoute: PrivacyRoute,
+  ResourcesRoute: ResourcesRoute,
+  ExpertiseAdvisoryRoute: ExpertiseAdvisoryRoute,
+  ExpertiseCommunityRoute: ExpertiseCommunityRoute,
+  ExpertiseDevelopmentRoute: ExpertiseDevelopmentRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
