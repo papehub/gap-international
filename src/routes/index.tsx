@@ -1,3 +1,4 @@
+import { editorialImages } from '@/editorial-images'
 import { EditorialImage } from '@/components/editorial-image'
 import { createFileRoute } from '@tanstack/react-router'
 import { ArrowRight } from 'lucide-react'
@@ -33,17 +34,24 @@ function Home() {
 
   return (
     <main id="main" tabIndex={-1}>
-      <section className="hero shell" aria-labelledby="hero-title">
-        <div className="hero-copy">
-          <h1 id="hero-title"><span>{t.hero}</span><span>{t.heroEmphasis}</span></h1>
-          <p>{t.intro}</p>
-          <div className="hero-note">
-            <p>{t.location}</p>
-            <a href="#approach" className="editorial-link">{t.openingLink}<ArrowRight size={16} aria-hidden="true" /></a>
+      <section className="hero" aria-labelledby="hero-title">
+        <div className="hero-image" role="img" aria-label={language === 'fr'
+          ? 'Des collègues collaborent autour d’un ordinateur au bord du fleuve Sénégal'
+          : 'Colleagues collaborating around a laptop beside the Senegal River'} />
+        <div className="hero-layout shell">
+          <div className="hero-copy">
+            <h1 id="hero-title"><span>{t.hero}</span><span>{t.heroEmphasis}</span></h1>
+            <p>{t.intro}</p>
+            <div className="hero-note">
+              <p>{t.location}</p>
+              <a href="#approach" className="editorial-link">{t.openingLink}<ArrowRight size={16} aria-hidden="true" /></a>
+            </div>
           </div>
+          <p className="hero-disclosure">
+            <strong>{language === 'fr' ? 'Image d’illustration' : 'Illustrative image'}</strong>
+            {' · '}{editorialImages['home-workspace'].caption[language]}
+          </p>
         </div>
-        <EditorialImage image="home-workspace" language={language}
-          sizes="(max-width: 700px) calc(100vw - 44px), (max-width: 1680px) 50vw, 820px" hero />
       </section>
 
       <section className="shell" id="expertise" tabIndex={-1} aria-labelledby="expertise-title">
