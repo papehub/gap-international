@@ -11,7 +11,7 @@ export function CompliancePage({ page }: { page: 'legal' | 'privacy' }) {
   return (
     <main className="shell" id="main" tabIndex={-1}>
       <header className="expertise-intro">
-        <p className="kicker editorial-descriptor">{t.draft}</p>
+        <p className="kicker editorial-descriptor">{t.label}</p>
         <h1>{content.title}</h1>
         <p>{content.intro}</p>
       </header>

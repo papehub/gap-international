@@ -21,13 +21,13 @@ const operator = `${registration.proprietor}, trading as ${registration.name} (G
 const operatorFr = `${registration.proprietor}, exploitant sous le nom commercial ${registration.name} (GAP International)`
 
 export const compliance: Record<Language, {
-  draft: string
+  label: string
   contact: string
   legal: { title: string; intro: string; sections: Section[] }
   privacy: { title: string; intro: string; sections: Section[] }
 }> = {
   en: {
-    draft: 'Draft for owner approval',
+    label: 'Website information',
     contact: 'Contact',
     legal: {
       title: 'Legal Notice',
@@ -72,17 +72,17 @@ export const compliance: Record<Language, {
         {
           heading: 'Providers, logs and browser storage',
           paragraphs: [
-            'Cloudflare Pages serves the V4 preview and is the planned public website host. Its hosting and security systems may process request data such as IP address, requested URL, time and browser or device information to deliver, protect and troubleshoot the site. The GAP mailbox uses OVHcloud email delivery. Your own email provider also handles mail you send. Account-specific access, log retention and email backup settings are pending confirmation.',
-            'The application stores the EN or FR preference in browser local storage. Clearing site data removes it. The audited application does not set cookies or include analytics, advertising or tracking code. The protected preview uses Cloudflare Access, which may use session cookies and record sign-in events. Confirm the provider settings and log retention before publication.',
+            'Cloudflare Pages hosts this website. Its hosting and security systems may process request data such as IP address, requested URL, time and browser or device information to deliver, protect and troubleshoot the site. The GAP mailbox uses OVHcloud email delivery. Your own email provider also handles mail you send.',
+            'The application stores the EN or FR preference in browser local storage. Clearing site data removes it. The audited application does not set cookies or include analytics, advertising or tracking code. The protected preview uses Cloudflare Access, which may use session cookies and record sign-in events.',
           ],
         },
         {
           heading: 'Retention and deletion',
-          paragraphs: ['GAP retains inquiries that do not lead to a client engagement for 12 months after the last contact, unless applicable law requires longer retention. Confirm deletion procedures, backup expiry and separate retention periods for client records and technical logs before publication.'],
+          paragraphs: ['GAP retains inquiries that do not lead to a client engagement for 12 months after the last contact, unless applicable law requires longer retention.'],
         },
         {
           heading: 'International processing',
-          paragraphs: ['Cloudflare and the email delivery chain, including OVHcloud, may process data outside Senegal. Confirm with the CDP whether the processing requires a declaration or authorization. Confirm the applicable countries, providers and safeguards, and address any required notification or authorization with Senegal’s Commission de Protection des Données Personnelles (CDP) before publication.'],
+          paragraphs: ['Cloudflare and the email delivery chain, including OVHcloud, may process data outside Senegal.'],
         },
         {
           heading: 'Your rights',
@@ -92,7 +92,7 @@ export const compliance: Record<Language, {
     },
   },
   fr: {
-    draft: 'Projet soumis à l’approbation du propriétaire',
+    label: 'Informations sur le site',
     contact: 'Contact',
     legal: {
       title: 'Mentions légales',
@@ -137,17 +137,17 @@ export const compliance: Record<Language, {
         {
           heading: 'Prestataires, journaux techniques et stockage local',
           paragraphs: [
-            'Cloudflare Pages héberge la préversion V4 et est l’hébergeur prévu pour le site public. Ses systèmes d’hébergement et de sécurité peuvent traiter l’adresse IP, l’URL demandée, l’heure et des informations sur le navigateur ou l’appareil pour fournir, sécuriser et dépanner le service. La messagerie de GAP utilise le service de courrier d’OVHcloud. Votre propre prestataire traite aussi les courriels que vous envoyez. Les paramètres d’accès, de conservation des journaux et de sauvegarde des courriels restent à confirmer.',
-            'Le site mémorise votre choix EN ou FR dans le stockage local de votre navigateur. Vous pouvez le supprimer en effaçant les données du site. L’application auditée ne dépose pas de cookies et n’intègre aucun code d’analyse d’audience, de publicité ou de suivi. La préversion protégée utilise Cloudflare Access, qui peut déposer des cookies de session et journaliser les tentatives de connexion. Les paramètres des prestataires et la durée de conservation des journaux restent à confirmer.',
+            'Cloudflare Pages héberge ce site. Ses systèmes d’hébergement et de sécurité peuvent traiter l’adresse IP, l’URL demandée, l’heure et des informations sur le navigateur ou l’appareil pour fournir, sécuriser et dépanner le service. La messagerie de GAP utilise le service de courrier d’OVHcloud. Votre propre prestataire traite aussi les courriels que vous envoyez.',
+            'Le site mémorise votre choix EN ou FR dans le stockage local de votre navigateur. Vous pouvez le supprimer en effaçant les données du site. L’application auditée ne dépose pas de cookies et n’intègre aucun code d’analyse d’audience, de publicité ou de suivi. La préversion protégée utilise Cloudflare Access, qui peut déposer des cookies de session et journaliser les tentatives de connexion.',
           ],
         },
         {
           heading: 'Conservation et suppression',
-          paragraphs: ['GAP conserve pendant 12 mois après le dernier contact les demandes qui ne débouchent pas sur une relation client, sauf obligation légale de conservation plus longue. Confirmer les procédures de suppression, le délai d’expiration des sauvegardes et les durées propres aux dossiers clients et aux journaux techniques avant publication.'],
+          paragraphs: ['GAP conserve pendant 12 mois après le dernier contact les demandes qui ne débouchent pas sur une relation client, sauf obligation légale de conservation plus longue.'],
         },
         {
           heading: 'Traitements hors du Sénégal',
-          paragraphs: ['Cloudflare et les prestataires de messagerie, dont OVHcloud, peuvent traiter des données hors du Sénégal. Confirmer auprès de la CDP si le traitement doit faire l’objet d’une déclaration ou d’une autorisation. Les pays concernés, les prestataires et les garanties doivent être confirmés, ainsi que les formalités de notification ou d’autorisation auprès de la Commission de Protection des Données Personnelles (CDP).'],
+          paragraphs: ['Cloudflare et les prestataires de messagerie, dont OVHcloud, peuvent traiter des données hors du Sénégal.'],
         },
         {
           heading: 'Vos droits',
