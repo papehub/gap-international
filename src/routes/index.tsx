@@ -1,4 +1,3 @@
-import { editorialImages } from '@/editorial-images'
 import { EditorialImage } from '@/components/editorial-image'
 import { createFileRoute } from '@tanstack/react-router'
 import { ArrowRight } from 'lucide-react'
@@ -34,25 +33,28 @@ function Home() {
 
   return (
     <main id="main" tabIndex={-1}>
-      <section className="hero" aria-labelledby="hero-title">
-        <div className="hero-image" role="img" aria-label={language === 'fr'
-          ? 'Des collègues collaborent autour d’un ordinateur au bord du fleuve Sénégal'
-          : 'Colleagues collaborating around a laptop beside the Senegal River'} />
-        <div className="hero-layout shell">
-          <div className="hero-copy">
-            <h1 id="hero-title"><span>{t.hero}</span><span>{t.heroEmphasis}</span></h1>
-            <p>{t.intro}</p>
-            <div className="hero-note">
-              <p>{t.location}</p>
-              <a href="#approach" className="editorial-link">{t.openingLink}<ArrowRight size={16} aria-hidden="true" /></a>
+      <figure>
+        <section className="hero" aria-labelledby="hero-title">
+          <div className="hero-media">
+            <img className="hero-image"
+              src="/images/gap-v4/senegal-river-collaboration-1200.webp"
+              srcSet="/images/gap-v4/senegal-river-collaboration-480.webp 480w, /images/gap-v4/senegal-river-collaboration-768.webp 768w, /images/gap-v4/senegal-river-collaboration-960.webp 960w, /images/gap-v4/senegal-river-collaboration-1200.webp 1200w, /images/gap-v4/senegal-river-collaboration-1672.webp 1672w"
+              sizes="(max-width: 700px) clamp(427px, 110.2vw, 711px), 100vw"
+              width={1672} height={941} alt={t.heroImage} loading="eager" fetchPriority="high" />
+          </div>
+          <div className="hero-layout shell">
+            <div className="hero-copy">
+              <h1 id="hero-title"><span>{t.hero}</span><span>{t.heroEmphasis}</span></h1>
+              <p>{t.intro}</p>
+              <div className="hero-note">
+                <p>{t.location}</p>
+                <a href="#approach" className="editorial-link">{t.openingLink}<ArrowRight size={16} aria-hidden="true" /></a>
+              </div>
             </div>
           </div>
-          <p className="hero-disclosure">
-            <strong>{language === 'fr' ? 'Image d’illustration' : 'Illustrative image'}</strong>
-            {' · '}{editorialImages['home-workspace'].caption[language]}
-          </p>
-        </div>
-      </section>
+        </section>
+        <figcaption className="hero-caption shell">{t.heroCaption}</figcaption>
+      </figure>
 
       <section className="shell" id="expertise" tabIndex={-1} aria-labelledby="expertise-title">
         <div className="editorial-grid">

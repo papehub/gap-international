@@ -113,14 +113,18 @@ button { cursor: pointer; }
 .mobile-drawer-links a:focus-visible { outline-offset: -2px; }
 .mobile-drawer-links svg { flex: none; color: var(--wine); }
 .hero { position: relative; isolation: isolate; background: var(--paper); }
-.hero-image {
+.hero-media {
   position: absolute;
   z-index: -1;
   inset: 0;
-  background:
-    linear-gradient(90deg, var(--paper) 27%, #f7f2eaf5 37%, #f7f2eac7 47%,
-      #f7f2ea61 59%, #f7f2ea16 71%, #f7f2ea00 82%),
-    url('/images/gap-v4/senegal-river-collaboration.png') center 43% / cover no-repeat;
+}
+.hero-image { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 43%; }
+.hero-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--paper) 27%, #f7f2eaf5 37%, #f7f2eac7 47%,
+    #f7f2ea61 59%, #f7f2ea16 71%, #f7f2ea00 82%);
 }
 .hero-layout {
   --hero-gap: clamp(20px, 3vw, 56px);
@@ -130,18 +134,7 @@ button { cursor: pointer; }
   justify-content: center;
   min-height: calc((min(100vw, 1680px) - 2 * var(--gutter) - var(--hero-gap)) * 1.17 / 2.17 * 9 / 16 + 1.8125rem);
 }
-.hero-disclosure {
-  position: absolute;
-  inset-inline-end: var(--gutter);
-  inset-block-end: 1rem;
-  max-width: calc(100% - 2 * var(--gutter));
-  padding: .35rem .6rem;
-  background: var(--paper);
-  color: var(--muted);
-  font-size: .875rem;
-  line-height: 1.5;
-}
-.hero-disclosure strong { color: var(--wine); font-weight: 650; }
+.hero-caption { margin-block: .55rem 1rem; text-align: end; }
 .hero-copy {
   width: calc((100% - var(--hero-gap)) / 2.17);
   margin-block: auto;
@@ -154,7 +147,6 @@ button { cursor: pointer; }
 .hero-copy > p { max-width: 37ch; margin-block: 1.5rem 1.75rem; font-size: clamp(1rem, 1.35vw, 1.35rem); line-height: 1.42; }
 .hero-note { color: var(--muted); font-weight: 550; }
 .editorial-link { color: var(--wine); display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; text-decoration: underline; text-underline-offset: .24em; }
-.hero-photo img { display: block; width: 100%; height: auto; }
 :lang(fr) .hero h1 { font-size: clamp(2rem, 3.6vw, 4.5rem); }
 
 .section-heading h2, .contact h2 { font-size: clamp(2.55rem, 5.3vw, 5.45rem); line-height: 1.02; text-wrap: balance; }
@@ -222,24 +214,20 @@ button { cursor: pointer; }
 }
 
 @media (max-width: 700px) {
-  .hero-layout { min-height: 0; }
-  .hero-image {
-    top: auto;
-    height: clamp(240px, 62vw, 400px);
-    background:
-      linear-gradient(180deg, var(--paper), #f7f2eabf 15%, #f7f2ea38 33%, #f7f2ea00 56%),
-      url('/images/gap-v4/senegal-river-collaboration.png') 55% 52% / cover no-repeat;
+  .hero {
+    --hero-image-height: clamp(240px, 62vw, 400px);
+  }
+  .hero-layout { min-height: 0; padding-block-end: calc(var(--hero-image-height) - 1.5rem); }
+  .hero-media { top: auto; height: var(--hero-image-height); }
+  .hero-image { object-position: 55% 52%; }
+  .hero-media::after {
+    background: linear-gradient(180deg, var(--paper), #f7f2eabf 15%, #f7f2ea38 33%, #f7f2ea00 56%);
   }
   .hero-copy { width: 100%; padding-block: 42px 32px; }
   .hero h1, :lang(fr) .hero h1 { font-size: clamp(2.05rem, 7.8vw, 3.75rem); }
   .hero h1 span { text-wrap: balance; }
   .hero-copy > p { max-width: 37ch; margin-block: .95rem 1.25rem; }
-  .hero-disclosure {
-    position: static;
-    align-self: flex-end;
-    max-width: 100%;
-    margin-block: clamp(155px, 49vw, 320px) 1rem;
-  }
+  .hero-caption { text-align: start; }
   .editorial-grid, .contact-layout { grid-template-columns: minmax(0, 1fr); }
   .editorial-grid > :first-child { padding-inline-end: 0; }
   .editorial-grid > :last-child, .contact-layout > div { border-inline-start: 0; padding-inline-start: 0; margin-top: 1.6rem; }
@@ -307,14 +295,13 @@ button { cursor: pointer; }
   padding-top: 1.5rem;
   border-top: 1px solid var(--line);
 }
-.expertise-details p, .expertise-details ul, .expertise-details figcaption {
+.expertise-details p, .expertise-details ul {
   color: var(--muted);
   line-height: 1.55;
 }
 .expertise-details ul { list-style: disc; padding-inline-start: 1.2rem; }
 .expertise-details li + li { margin-top: .4rem; }
 .expertise-details img { width: min(100%, 378px); height: auto; }
-.expertise-details figcaption { margin-top: .45rem; font-size: .875rem; }
 .brochure-links { display: flex; flex-wrap: wrap; column-gap: 1.1rem; }
 .expertise-contact { border-block: 1px solid var(--line); padding-block: 1.25rem; }
 
@@ -401,9 +388,14 @@ button { cursor: pointer; }
 .inquiry-policy { justify-self: start; font-size: .875rem; }
 
 .editorial-image img { display: block; width: 100%; height: auto; }
-.editorial-image figcaption { margin-top: .5rem; color: var(--muted); font-size: .875rem; line-height: 1.5; }
-.editorial-image figcaption span { color: var(--wine); font-weight: 650; }
-.editorial-image.hero-photo img { margin-bottom: 0; }
+.editorial-image figcaption, .hero-caption, .footer-visual-disclosure {
+  color: var(--muted);
+  font-size: .8125rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.editorial-image figcaption { margin-top: .5rem; }
+.footer-visual-disclosure { margin-block: 0 .75rem; }
 .expertise-visual {
   display: block;
   width: 100%;
@@ -434,9 +426,6 @@ button { cursor: pointer; }
 .editorial-article > .editorial-image { max-width: 680px; padding-block: 2rem; border-bottom: 1px solid var(--line); }
 .visual-note { max-width: 70ch; padding-block: 1.5rem; color: var(--muted); font-size: .875rem; }
 .workshop-summary ul { list-style: disc; padding-inline-start: 1.25rem; margin-block: .75rem; }
-@media (max-width: 700px) {
-  .editorial-image.hero-photo { margin-bottom: 1.5rem; }
-}
 
 .resource-name { display: flex; align-items: center; gap: .7rem; }
 .resource-name img { flex: none; object-fit: contain; }
