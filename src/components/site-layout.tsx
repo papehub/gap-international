@@ -97,7 +97,13 @@ export function SiteLayout({ children }: { children: ReactNode }) {
   }
 
   function currentPage(path: string) {
-    return { 'aria-current': pathname.replace(/\/$/, '') === path ? 'page' as const : undefined }
+    return { 'aria-current': (pathname.replace(/\/$/, '') || '/') === path ? 'page' as const : undefined }
+  }
+
+  function homeLink(mobile = false) {
+    return <a href="/" {...currentPage('/')} onClick={mobile ? () => setMenuOpen(false) : undefined}>
+      {t.home}{mobile && <ArrowRight size={18} aria-hidden="true" />}
+    </a>
   }
 
   function navigation(mobile = false) {
@@ -121,7 +127,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       <header className="site-header" id="top">
         <div className="shell header-row">
           <Brand href={homePath || "#top"} />
-          <nav aria-label={t.menu} className="desktop-nav">{navigation()}</nav>
+          <nav aria-label={t.menu} className="desktop-nav">{homeLink()}{navigation()}</nav>
           <div className="header-actions">
             <div className="languages" role="group" aria-label="English / Français">
               <Button type="button" variant="ghost" lang="en" aria-label="English" aria-pressed={language === 'en'} onClick={() => chooseLanguage('en')}>EN</Button>
@@ -145,7 +151,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                   </DrawerClose>
                 </DrawerHeader>
                 <nav className="mobile-drawer-links" aria-label={t.menu}>
-                  {navigation(true)}
+                  {homeLink(true)}{navigation(true)}
                 </nav>
               </DrawerContent>
             </Drawer>

@@ -1,8 +1,8 @@
 export const editorialImages = {
-  "home-global-strategy": {
+  "home-workspace": {
     "alt": {
-      "en": "International colleagues discussing strategy around a table",
-      "fr": "Des professionnels échangent autour d’une table sur une stratégie internationale"
+      "en": "Colleagues talking in a shared workspace with wooden tables and plants",
+      "fr": "Des collègues échangent dans un espace de travail avec des tables en bois et des plantes"
     },
     "caption": {
       "en": "Connecting expertise across borders",

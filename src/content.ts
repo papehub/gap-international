@@ -2,6 +2,7 @@ export type Language = 'en' | 'fr'
 export const contactEmail = 'contact@gapinter.org'
 
 const en = {
+  home: 'Home',
   nav: ['Expertise', 'Approach', 'Impact', 'Insights & Resources', 'About', 'Contact'],
   skip: 'Skip to content',
   menu: 'Menu',
@@ -64,6 +65,7 @@ const en = {
 
 const fr: typeof en = {
   ...en,
+  home: 'Accueil',
   nav: ['Expertise', 'Approche', 'Impact', 'Ressources et perspectives', 'À propos', 'Contact'],
   skip: 'Aller au contenu',
   menu: 'Menu',
