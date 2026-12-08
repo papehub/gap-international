@@ -112,8 +112,41 @@ button { cursor: pointer; }
 .mobile-drawer-links a:hover { color: var(--wine); }
 .mobile-drawer-links a:focus-visible { outline-offset: -2px; }
 .mobile-drawer-links svg { flex: none; color: var(--wine); }
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.17fr); align-items: center; gap: clamp(20px, 3vw, 56px); }
-.hero-copy { padding-block: clamp(44px, 5.2vw, 88px); }
+.hero { position: relative; isolation: isolate; background: var(--paper); }
+.hero-image {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--paper) 27%, #f7f2eaf5 37%, #f7f2eac7 47%,
+      #f7f2ea61 59%, #f7f2ea16 71%, #f7f2ea00 82%),
+    url('/images/gap-v4/senegal-river-collaboration.png') center 43% / cover no-repeat;
+}
+.hero-layout {
+  --hero-gap: clamp(20px, 3vw, 56px);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc((min(100vw, 1680px) - 2 * var(--gutter) - var(--hero-gap)) * 1.17 / 2.17 * 9 / 16 + 1.8125rem);
+}
+.hero-disclosure {
+  position: absolute;
+  inset-inline-end: var(--gutter);
+  inset-block-end: 1rem;
+  max-width: calc(100% - 2 * var(--gutter));
+  padding: .35rem .6rem;
+  background: var(--paper);
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: 1.5;
+}
+.hero-disclosure strong { color: var(--wine); font-weight: 650; }
+.hero-copy {
+  width: calc((100% - var(--hero-gap)) / 2.17);
+  margin-block: auto;
+  padding-block: clamp(44px, 5.2vw, 88px);
+}
 .hero h1, .section-heading h2, .contact h2 { font-family: var(--serif); font-weight: 560; letter-spacing: -.058em; }
 .hero h1 { font-size: clamp(2.05rem, 3.7vw, 4.65rem); line-height: 1.06; }
 .hero h1 span { display: block; }
@@ -189,12 +222,24 @@ button { cursor: pointer; }
 }
 
 @media (max-width: 700px) {
-  .hero { display: block; }
+  .hero-layout { min-height: 0; }
+  .hero-image {
+    top: auto;
+    height: clamp(240px, 62vw, 400px);
+    background:
+      linear-gradient(180deg, var(--paper), #f7f2eabf 15%, #f7f2ea38 33%, #f7f2ea00 56%),
+      url('/images/gap-v4/senegal-river-collaboration.png') 55% 52% / cover no-repeat;
+  }
   .hero-copy { width: 100%; padding-block: 42px 32px; }
   .hero h1, :lang(fr) .hero h1 { font-size: clamp(2.05rem, 7.8vw, 3.75rem); }
   .hero h1 span { text-wrap: balance; }
   .hero-copy > p { max-width: 37ch; margin-block: .95rem 1.25rem; }
-  .hero-photo img { margin-bottom: 1.5rem; }
+  .hero-disclosure {
+    position: static;
+    align-self: flex-end;
+    max-width: 100%;
+    margin-block: clamp(155px, 49vw, 320px) 1rem;
+  }
   .editorial-grid, .contact-layout { grid-template-columns: minmax(0, 1fr); }
   .editorial-grid > :first-child { padding-inline-end: 0; }
   .editorial-grid > :last-child, .contact-layout > div { border-inline-start: 0; padding-inline-start: 0; margin-top: 1.6rem; }
