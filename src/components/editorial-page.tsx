@@ -21,13 +21,13 @@ export function EditorialPage({ page }: { page: 'about' | 'impact' }) {
           <div className="section-heading">
             <h2 id="lab-title">{language === 'fr' ? 'Apprendre ensemble' : 'Learning together'}</h2>
           </div>
-          <EditorialImage image="impact-shared-learning" language={language}
+          <EditorialImage image="impact-peer-learning" language={language}
             sizes="(max-width: 700px) calc(100vw - 44px), 680px" />
         </section>
       )}
       <div className="editorial-article">
         {page === 'about' && (
-          <EditorialImage image="about-community-dialogue" language={language}
+          <EditorialImage image="about-generations-reading" language={language}
             sizes="(max-width: 700px) calc(100vw - 44px), 680px" />
         )}
         {content.sections.map(({ heading, text, emphasis }, index) => (

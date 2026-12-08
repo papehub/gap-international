@@ -73,7 +73,7 @@ function Home() {
         <div className="editorial-grid approach">
           <div className="approach-intro">
             <SectionHeading id="approach-title" label={t.approachLabel} title={t.approachTitle} description={t.approachIntro} />
-            <EditorialImage image="approach-generations" language={language}
+            <EditorialImage image="approach-planning-wall" language={language}
               sizes="(max-width: 700px) calc(100vw - 44px), 540px" />
           </div>
           <ol className="editorial-list">

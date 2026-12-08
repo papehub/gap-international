@@ -7,7 +7,7 @@ import type { Expertise } from '@/expertise'
 const expertiseImages = {
   advisory: 'advisory-industrial-planning',
   development: 'professional-coaching',
-  community: 'community-workshop-lounge',
+  community: 'community-daylight-workshop',
 } as const
 
 const brochures = {
@@ -79,9 +79,9 @@ export function ExpertisePage({ area }: { area: Expertise }) {
           </div>
           <div className="science-photos">
             <EditorialImage image="science-01-measuring" language={language}
-              sizes="(max-width: 420px) calc((100vw - 56px) / 2), 235px" />
+              sizes="(max-width: 540px) calc((100vw - 72px) / 2), 235px" />
             <EditorialImage image="science-foaming-experiment" language={language}
-              sizes="(max-width: 420px) calc((100vw - 56px) / 2), 235px" />
+              sizes="(max-width: 540px) calc((100vw - 72px) / 2), 235px" />
           </div>
         </section>
       )}
