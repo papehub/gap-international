@@ -359,24 +359,29 @@ button { cursor: pointer; }
 .editorial-image figcaption { margin-top: .5rem; color: var(--muted); font-size: .875rem; line-height: 1.5; }
 .editorial-image figcaption span { color: var(--wine); font-weight: 650; }
 .editorial-image.hero-photo img { margin-bottom: 0; }
-.expertise-heading::after {
+.expertise-visual {
   display: block;
-  max-width: 25rem;
-  aspect-ratio: 2 / 1;
-  margin-top: .85rem;
-  content: '';
-  background: center / cover no-repeat url('/images/concepts/technology-without-borders.webp');
-  opacity: .6;
-  mask-image: linear-gradient(to right, #000 35%, transparent 100%);
+  width: 100%;
+  height: auto;
+  margin-top: clamp(1rem, 2vw, 1.75rem);
 }
 .impact-page .editorial-emphasis h2 { border-inline-start: 0; padding-inline-start: 0; }
 .resource-feature h2 { color: var(--wine); }
+.resource-secondary h2 {
+  color: var(--muted);
+  font-size: clamp(1.125rem, 1.8vw, 1.5rem);
+  font-weight: 500;
+}
+.resource-secondary .resource-list h3 {
+  font-size: clamp(1rem, 1.35vw, 1.25rem);
+  font-weight: 550;
+}
+.resource-secondary .resource-list p { font-size: .9375rem; }
+.resource-secondary .resource-links a { font-size: .875rem; font-weight: 500; }
+.resource-secondary .resource-name img { width: 24px; height: 24px; }
 .workshop-summary h3 {
   margin-bottom: .5rem;
   font: 650 clamp(1.2rem, 1.8vw, 1.6rem) / 1.2 var(--serif);
-}
-@media (max-width: 700px) {
-  .expertise-heading::after { max-width: 17rem; }
 }
 .approach-intro .editorial-image { margin-top: 1.5rem; }
 .expertise-details .editorial-image { max-width: 400px; }

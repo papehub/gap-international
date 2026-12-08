@@ -50,6 +50,10 @@ function Home() {
         <div className="editorial-grid">
           <div className="expertise-heading">
             <SectionHeading id="expertise-title" title={t.expertiseTitle} />
+            <img className="expertise-visual" alt="" width={960} height={640} loading="lazy" decoding="async"
+              src="/images/concepts/digital-workbench-480.webp"
+              srcSet="/images/concepts/digital-workbench-480.webp 480w, /images/concepts/digital-workbench-960.webp 960w"
+              sizes="(max-width: 700px) calc(100vw - 44px), 37vw" />
           </div>
           <ul className="editorial-list" role="list">
             {t.expertise.map(([title, description, link], index) => (
