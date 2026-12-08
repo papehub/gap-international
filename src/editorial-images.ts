@@ -257,7 +257,7 @@ export const editorialImages = {
   },
   "impact-peer-learning": {
     alt: { en: 'Learners helping one another with a digital exercise', fr: 'Des apprenants s’entraident lors d’un exercice numérique' },
-    caption: { en: 'Sharing skills and learning through practice', fr: 'Partager ses savoir-faire et apprendre par la pratique' },
+    caption: { en: 'Sharing skills and learning through practice · Illustrative visual', fr: 'Partager ses savoir-faire et apprendre par la pratique · Visuel d’illustration' },
     variants: [[480, 320], [768, 512], [1200, 800]],
     illustration: true,
   },
@@ -269,7 +269,7 @@ export const editorialImages = {
   },
   "community-daylight-workshop": {
     alt: { en: 'School-age learners working on laptops with a mentor', fr: 'De jeunes élèves travaillent sur des ordinateurs avec un encadrant' },
-    caption: { en: 'Practical digital learning in a small group', fr: 'Apprentissage numérique en petit groupe' },
+    caption: { en: 'Practical digital learning in a small group · Illustrative visual', fr: 'Apprentissage numérique en petit groupe · Visuel d’illustration' },
     variants: [[480, 320], [768, 512], [1200, 800]],
     illustration: true,
   },
