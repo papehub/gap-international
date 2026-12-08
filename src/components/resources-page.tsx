@@ -52,7 +52,7 @@ export function ResourcesPage() {
           </div>
         </section>
 
-        <section className="editorial-article-row" aria-labelledby="learning-title">
+        <section className="editorial-article-row resource-secondary" aria-labelledby="learning-title">
           <h2 id="learning-title">{t.learningTitle}</h2>
           <ul className="resource-list">
             {t.learning.map((entry) => <li key={entry.name}><ResourceEntry entry={entry} /></li>)}
