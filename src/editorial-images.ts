@@ -249,15 +249,27 @@ export const editorialImages = {
     ],
     "illustration": false
   },
-  "approach-generations": {
-    alt: { en: 'Three adults of different ages discussing a plan', fr: 'Trois adultes de générations différentes échangent autour d’un plan' },
-    caption: { en: 'Different perspectives around the same table', fr: 'Des regards différents autour d’une même table' },
+  "approach-planning-wall": {
+    alt: { en: 'Two colleagues comparing notes beside a planning wall', fr: 'Deux collègues comparent leurs notes devant un mur de travail' },
+    caption: { en: 'Turning ideas into a shared plan', fr: 'Transformer des idées en un plan commun' },
     variants: [[480, 320], [768, 512], [1200, 800]],
     illustration: true,
   },
-  "impact-shared-learning": {
-    alt: { en: 'Adults of different generations learning together around a table', fr: 'Des adultes de plusieurs générations apprennent ensemble autour d’une table' },
+  "impact-peer-learning": {
+    alt: { en: 'Learners helping one another with a digital exercise', fr: 'Des apprenants s’entraident lors d’un exercice numérique' },
     caption: { en: 'Sharing skills and learning through practice', fr: 'Partager ses savoir-faire et apprendre par la pratique' },
+    variants: [[480, 320], [768, 512], [1200, 800]],
+    illustration: true,
+  },
+  "about-generations-reading": {
+    alt: { en: 'Younger and older readers sharing an open book', fr: 'Des lecteurs de plusieurs générations partagent un livre ouvert' },
+    caption: { en: 'Sharing knowledge across generations', fr: 'Partager les connaissances entre générations' },
+    variants: [[480, 320], [768, 512], [1200, 800]],
+    illustration: true,
+  },
+  "community-daylight-workshop": {
+    alt: { en: 'School-age learners working on laptops with a mentor', fr: 'De jeunes élèves travaillent sur des ordinateurs avec un encadrant' },
+    caption: { en: 'Practical digital learning in a small group', fr: 'Apprentissage numérique en petit groupe' },
     variants: [[480, 320], [768, 512], [1200, 800]],
     illustration: true,
   },

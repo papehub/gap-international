@@ -136,10 +136,10 @@ button { cursor: pointer; }
 .editorial-list h3, .impact-mission h3 { font-family: var(--serif); font-weight: 650; line-height: 1.16; letter-spacing: -.035em; font-size: clamp(1.45rem, 2.25vw, 2.45rem); }
 .editorial-list p, .impact-mission p { color: var(--muted); margin-top: .55rem; line-height: 1.55; }
 
-.contact { background: var(--wine); color: var(--paper); }
+.contact { background: #344f63; color: var(--paper); }
 .contact-layout { display: grid; grid-template-columns: minmax(0, 1.13fr) minmax(0, 1fr); align-items: center; padding-block: var(--section-space); }
 .contact h2 { max-width: 15ch; padding-inline-end: clamp(24px, 4vw, 80px); }
-.contact-layout > div { border-inline-start: 1px solid #f7f2ea73; padding-inline-start: clamp(24px, 4vw, 80px); }
+.contact-layout > div { border-inline-start: 1px solid #f7f2ea65; padding-inline-start: clamp(24px, 4vw, 80px); }
 .contact p { max-width: 34ch; margin-bottom: 1.25rem; font-size: clamp(1rem, 1.45vw, 1.34rem); line-height: 1.45; }
 .contact-action { background: var(--paper); color: var(--ink); font-family: var(--serif); }
 .contact-action:hover { background: var(--sand); }
@@ -407,10 +407,12 @@ button { cursor: pointer; }
   mask-image: linear-gradient(90deg, transparent, #000 67%);
   pointer-events: none;
 }
-.concept-bridge { --concept-image: url('/images/concepts/saint-louis-bridge.webp'); }
-.concept-technology { --concept-image: url('/images/concepts/technology-without-borders.webp'); }
+.concept-bridge { --concept-image: url('/images/concepts/saint-louis-daylight.webp'); }
+.concept-bridge::before { background-position: right 64%; opacity: .38; }
+.concept-technology { --concept-image: url('/images/concepts/technology-daylight.webp'); }
 @media (max-width: 700px) {
   .concept-backdrop::before { inset-inline-start: 12%; opacity: .16; }
+  .concept-bridge::before { opacity: .22; }
 }
 
 .science-feature, .impact-feature {
@@ -423,7 +425,18 @@ button { cursor: pointer; }
 }
 .science-feature { border-top: 1px solid var(--line); }
 .impact-feature { border-bottom: 1px solid var(--line); }
-.science-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 235px)); gap: clamp(.75rem, 2vw, 1.5rem); }
+.science-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.375rem, 1vw, .75rem);
+  width: 100%;
+  max-width: 31rem;
+  padding: clamp(.375rem, 1vw, .75rem);
+  background: #fff;
+  border: 1px solid var(--line);
+}
+.science-photos figcaption { margin: .55rem .25rem .2rem; }
+.science-photos img { aspect-ratio: 360 / 771; object-fit: contain; }
 .impact-feature .editorial-image { max-width: 680px; }
 @media (max-width: 700px) {
   .science-feature, .impact-feature { grid-template-columns: minmax(0, 1fr); }
