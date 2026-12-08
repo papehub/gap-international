@@ -171,6 +171,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               <a className="footer-site" href={siteUrl}>www.gapinter.org</a>
             </div>
           </div>
+          <p className="footer-visual-disclosure">{t.visualDisclosure}</p>
           <div className="footer-bottom">
             <p>{t.copyright}</p>
             <div>
