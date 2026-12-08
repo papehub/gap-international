@@ -31,7 +31,7 @@ type ResourcesContent = {
 export const resources = {
   en: {
     ...resourcesSummary,
-    learningTitle: 'Learning Opportunities',
+    learningTitle: 'External learning resources',
     learning: [
       {
         name: 'IBM SkillsBuild',
@@ -100,7 +100,7 @@ export const resources = {
   fr: {
     title: 'Le savoir ouvre des horizons',
     intro: 'L’apprentissage ne s’arrête pas à l’obtention d’un diplôme ou à l’exercice d’une profession. Découvrez une sélection de ressources, de travaux de recherche et de perspectives pratiques pour continuer à apprendre, à s’adapter et à évoluer.',
-    learningTitle: 'Opportunités de formation',
+    learningTitle: 'Ressources de formation externes',
     learning: [
       {
         name: 'IBM SkillsBuild',

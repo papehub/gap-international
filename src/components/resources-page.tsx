@@ -30,30 +30,13 @@ export function ResourcesPage() {
       </header>
 
       <div className="editorial-article">
-        <section className="editorial-article-row" aria-labelledby="learning-title">
-          <h2 id="learning-title">{t.learningTitle}</h2>
-          <ul className="resource-list">
-            {t.learning.map((entry) => <li key={entry.name}><ResourceEntry entry={entry} /></li>)}
-          </ul>
-        </section>
-
-        <section className="editorial-article-row" aria-labelledby="workshop-title">
-          <h2 id="workshop-title">{workshop.title}</h2>
+        <section className="editorial-article-row resource-feature" aria-labelledby="workshop-title">
+          <h2 id="workshop-title">{language === 'fr' ? 'Apprendre avec GAP International' : 'Learn with GAP International'}</h2>
           <div className="workshop-summary">
+            <h3>{workshop.title}</h3>
             <p>{workshop.description}</p>
             <ul>{workshop.topics.map((topic) => <li key={topic}>{topic}</li>)}</ul>
             <button type="button" className="editorial-link" onClick={(event) => consult(event, workshop.title, 1)}>{workshop.action}</button>
-          </div>
-        </section>
-
-        <section className="editorial-article-row" aria-labelledby="research-title">
-          <h2 id="research-title">{t.researchTitle}</h2>
-          <div className="resource-research">
-            <p>{t.researchIntro}</p>
-            <ul className="resource-list">
-              {t.research.map((entry) => <li key={entry.name}><ResourceEntry entry={entry} /></li>)}
-            </ul>
-            <p className="resource-notice">{t.notice}</p>
           </div>
         </section>
 
@@ -66,6 +49,24 @@ export function ResourcesPage() {
                 {article.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               </article>
             ))}
+          </div>
+        </section>
+
+        <section className="editorial-article-row" aria-labelledby="learning-title">
+          <h2 id="learning-title">{t.learningTitle}</h2>
+          <ul className="resource-list">
+            {t.learning.map((entry) => <li key={entry.name}><ResourceEntry entry={entry} /></li>)}
+          </ul>
+        </section>
+
+        <section className="editorial-article-row" aria-labelledby="research-title">
+          <h2 id="research-title">{t.researchTitle}</h2>
+          <div className="resource-research">
+            <p>{t.researchIntro}</p>
+            <ul className="resource-list">
+              {t.research.map((entry) => <li key={entry.name}><ResourceEntry entry={entry} /></li>)}
+            </ul>
+            <p className="resource-notice">{t.notice}</p>
           </div>
         </section>
 

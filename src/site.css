@@ -154,7 +154,7 @@ button { cursor: pointer; }
 .footer-email { display: inline-flex; align-items: center; min-height: 44px; gap: .5rem; overflow-wrap: anywhere; }
 .footer-email svg { width: 18px; flex: none; }
 .footer-bottom { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .3rem 1.2rem; border-top: 1px solid var(--line); padding-block: .55rem; color: var(--muted); }
-.footer-bottom p, .footer-bottom button { font-size: .8125rem; }
+.footer-bottom p, .footer-bottom button { font-size: .75rem; font-weight: 400; }
 .footer-bottom > div { display: flex; flex-wrap: wrap; gap: 0 1rem; }
 .footer-bottom button { min-height: 44px; padding-inline: 0; color: inherit; border-radius: 2px; }
 
@@ -341,7 +341,8 @@ button { cursor: pointer; }
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  font-size: .8125rem;
+  font-size: .75rem;
+  font-weight: 400;
 }
 .footer-policy:hover { text-decoration: underline; text-underline-offset: .2em; }
 .registration-details > div {
@@ -358,6 +359,25 @@ button { cursor: pointer; }
 .editorial-image figcaption { margin-top: .5rem; color: var(--muted); font-size: .875rem; line-height: 1.5; }
 .editorial-image figcaption span { color: var(--wine); font-weight: 650; }
 .editorial-image.hero-photo img { margin-bottom: 0; }
+.expertise-heading::after {
+  display: block;
+  max-width: 25rem;
+  aspect-ratio: 2 / 1;
+  margin-top: .85rem;
+  content: '';
+  background: center / cover no-repeat url('/images/concepts/technology-without-borders.webp');
+  opacity: .6;
+  mask-image: linear-gradient(to right, #000 35%, transparent 100%);
+}
+.impact-page .editorial-emphasis h2 { border-inline-start: 0; padding-inline-start: 0; }
+.resource-feature h2 { color: var(--wine); }
+.workshop-summary h3 {
+  margin-bottom: .5rem;
+  font: 650 clamp(1.2rem, 1.8vw, 1.6rem) / 1.2 var(--serif);
+}
+@media (max-width: 700px) {
+  .expertise-heading::after { max-width: 17rem; }
+}
 .approach-intro .editorial-image { margin-top: 1.5rem; }
 .expertise-details .editorial-image { max-width: 400px; }
 .expertise-details .editorial-image img { width: 100%; }
@@ -382,13 +402,13 @@ button { cursor: pointer; }
   mask-image: linear-gradient(90deg, transparent, #000 67%);
   pointer-events: none;
 }
-.concept-bridge { --concept-image: url('/images/concepts/bridge.webp'); }
+.concept-bridge { --concept-image: url('/images/concepts/saint-louis-bridge.webp'); }
 .concept-technology { --concept-image: url('/images/concepts/technology-without-borders.webp'); }
 @media (max-width: 700px) {
   .concept-backdrop::before { inset-inline-start: 12%; opacity: .16; }
 }
 
-.science-feature, .lab-feature {
+.science-feature, .impact-feature {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
   align-items: start;
@@ -397,9 +417,9 @@ button { cursor: pointer; }
   padding-block: clamp(1.75rem, 4vw, 3.75rem);
 }
 .science-feature { border-top: 1px solid var(--line); }
-.lab-feature { border-bottom: 1px solid var(--line); }
+.impact-feature { border-bottom: 1px solid var(--line); }
 .science-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 235px)); gap: clamp(.75rem, 2vw, 1.5rem); }
-.lab-feature .editorial-image { max-width: 680px; }
+.impact-feature .editorial-image { max-width: 680px; }
 @media (max-width: 700px) {
-  .science-feature, .lab-feature { grid-template-columns: minmax(0, 1fr); }
+  .science-feature, .impact-feature { grid-template-columns: minmax(0, 1fr); }
 }
