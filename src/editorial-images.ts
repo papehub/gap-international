@@ -248,5 +248,17 @@ export const editorialImages = {
       ]
     ],
     "illustration": false
-  }
+  },
+  "approach-generations": {
+    alt: { en: 'Three adults of different ages discussing a plan', fr: 'Trois adultes de générations différentes échangent autour d’un plan' },
+    caption: { en: 'Different perspectives around the same table', fr: 'Des regards différents autour d’une même table' },
+    variants: [[480, 320], [768, 512], [1200, 800]],
+    illustration: true,
+  },
+  "impact-shared-learning": {
+    alt: { en: 'Adults of different generations learning together around a table', fr: 'Des adultes de plusieurs générations apprennent ensemble autour d’une table' },
+    caption: { en: 'Sharing skills and learning through practice', fr: 'Partager ses savoir-faire et apprendre par la pratique' },
+    variants: [[480, 320], [768, 512], [1200, 800]],
+    illustration: true,
+  },
 } as const

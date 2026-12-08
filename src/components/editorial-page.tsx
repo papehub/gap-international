@@ -10,18 +10,18 @@ export function EditorialPage({ page }: { page: 'about' | 'impact' }) {
   const activityNote = page === 'impact' ? impact[language].activityNote : undefined
 
   return (
-    <main className="shell" id="main" tabIndex={-1}>
+    <main className={page === 'impact' ? 'shell impact-page' : 'shell'} id="main" tabIndex={-1}>
       <header className={page === 'about' ? 'expertise-intro concept-backdrop concept-bridge' : 'expertise-intro'}>
         {page === 'about' && <p className="kicker editorial-descriptor">{about[language].descriptor}</p>}
         <h1>{content.title}</h1>
         <p>{content.intro}</p>
       </header>
       {activityNote && (
-        <section className="lab-feature" aria-labelledby="lab-title">
+        <section className="impact-feature" aria-labelledby="lab-title">
           <div className="section-heading">
-            <h2 id="lab-title">{language === 'fr' ? 'Une salle informatique scolaire' : 'A school computer lab'}</h2>
+            <h2 id="lab-title">{language === 'fr' ? 'Apprendre ensemble' : 'Learning together'}</h2>
           </div>
-          <EditorialImage image="impact-school-lab" language={language}
+          <EditorialImage image="impact-shared-learning" language={language}
             sizes="(max-width: 700px) calc(100vw - 44px), 680px" />
         </section>
       )}

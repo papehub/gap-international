@@ -14,7 +14,6 @@ const en = {
   location: 'Rooted in Senegal, international in outlook',
   openingLink: 'See how we work',
   expertiseTitle: 'Our Expertise',
-  expertiseIntro: 'Three ways to work with us — in English or French',
   expertise: [
     ['Business & Digital Advisory', 'Practical support for business strategy, project coordination, operational improvement, digital adoption and international business development.', 'Explore advisory services'],
     ['Executive Coaching & Professional Development', 'Personalized coaching and team training in business English, professional communication, AI literacy and digital productivity, grounded in everyday work.', 'Explore professional development'],
@@ -77,7 +76,6 @@ const fr: typeof en = {
   location: 'Ancrés au Sénégal, ouverts sur le monde',
   openingLink: 'Découvrir notre approche',
   expertiseTitle: 'Notre expertise',
-  expertiseIntro: 'Trois façons de travailler avec nous — en français ou en anglais',
   expertise: [
     ['Conseil stratégique et numérique', 'Un accompagnement concret en stratégie d’entreprise, coordination de projets, amélioration des opérations, adoption des technologies et développement international.', 'Découvrir le conseil'],
     ['Coaching de dirigeants et développement professionnel', 'Coaching personnalisé et formation des équipes en anglais professionnel, communication, intelligence artificielle et productivité numérique, à partir de situations de travail réelles.', 'Découvrir le développement professionnel'],

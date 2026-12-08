@@ -48,7 +48,9 @@ function Home() {
 
       <section className="shell" id="expertise" tabIndex={-1} aria-labelledby="expertise-title">
         <div className="editorial-grid">
-          <SectionHeading id="expertise-title" title={t.expertiseTitle} description={t.expertiseIntro} />
+          <div className="expertise-heading">
+            <SectionHeading id="expertise-title" title={t.expertiseTitle} />
+          </div>
           <ul className="editorial-list" role="list">
             {t.expertise.map(([title, description, link], index) => (
               <li key={title}>
@@ -67,7 +69,7 @@ function Home() {
         <div className="editorial-grid approach">
           <div className="approach-intro">
             <SectionHeading id="approach-title" label={t.approachLabel} title={t.approachTitle} description={t.approachIntro} />
-            <EditorialImage image="approach-field-planning" language={language}
+            <EditorialImage image="approach-generations" language={language}
               sizes="(max-width: 700px) calc(100vw - 44px), 540px" />
           </div>
           <ol className="editorial-list">
