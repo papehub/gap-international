@@ -27,6 +27,7 @@ export function useSite() {
 const navigationTargets = [
   { anchor: 'expertise' },
   { anchor: 'approach' },
+  { path: '/initiatives/clean-senegal' },
   { path: '/impact' },
   { path: '/resources' },
   { path: '/about' },
@@ -55,7 +56,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!menuOpen) return
-    const desktop = window.matchMedia('(min-width: 1131px)')
+    const desktop = window.matchMedia('(min-width: 1401px)')
     const closeOnDesktop = () => { if (desktop.matches) setMenuOpen(false) }
     closeOnDesktop()
     desktop.addEventListener('change', closeOnDesktop)

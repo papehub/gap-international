@@ -203,7 +203,7 @@ button { cursor: pointer; }
 .inquiry-submit { min-height: 46px; }
 .draft { display: grid; gap: 8px; justify-items: start; }
 
-@media (max-width: 1130px) {
+@media (max-width: 1400px) {
   .desktop-nav { display: none; }
   .header-actions .mobile-trigger { display: inline-flex; width: 44px; height: 44px; border-radius: 2px; }
 }
