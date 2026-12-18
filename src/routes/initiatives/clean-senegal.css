@@ -54,3 +54,17 @@
   .clean-cadence li { grid-template-columns: minmax(0,1fr); gap: .3rem; }
   .clean-resource { display: flex; flex-direction: column; align-items: flex-start; }
 }
+
+/* Authentic field photography */
+.clean-field-photo { margin: 0; min-width: 0; }
+.clean-field-photo img { display: block; width: 100%; height: auto; border-radius: 2px; background: var(--surface); }
+.clean-field-photo figcaption { color: var(--muted); font-size: .83rem; line-height: 1.5; margin-top: .65rem; }
+.clean-hero-visual .clean-field-photo img { aspect-ratio: 4 / 3; object-fit: cover; object-position: center; }
+.clean-field-heading { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.8fr); gap: clamp(20px,4vw,64px); align-items: end; margin-bottom: 1.6rem; }
+.clean-field-grid { display: grid; grid-template-columns: minmax(0,1.75fr) minmax(0,1fr); gap: clamp(18px,3vw,44px); }
+.clean-field-grid img { aspect-ratio: 5 / 3; object-fit: cover; }
+.clean-field-grid figure:last-child img { object-position: center 62%; }
+@media (max-width: 700px) {
+  .clean-field-heading, .clean-field-grid { grid-template-columns: minmax(0,1fr); }
+  .clean-field-grid figure:last-child img { aspect-ratio: 4 / 3; }
+}

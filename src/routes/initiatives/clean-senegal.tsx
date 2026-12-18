@@ -1,7 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { ArrowRight, LockKeyhole } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { EditorialImage } from '@/components/editorial-image'
 import { useSite } from '@/components/site-layout'
 import { pageHead } from '@/page-head'
 import './clean-senegal.css'
@@ -48,8 +47,10 @@ function CleanSenegal() {
             </div>
           </div>
           <div className="clean-hero-visual">
-            <EditorialImage image="approach-field-planning" language="en" sizes="(max-width: 800px) calc(100vw - 44px), 45vw" />
-            <p className="clean-visual-note">Illustrative visual — not a documented Clean Senegal activity.</p>
+            <figure className="clean-field-photo">
+              <img src="/images/clean-senegal/roadside-dumping.webp" alt="A large accumulation of waste beside a road in Senegal" width={1400} height={654} loading="eager" fetchPriority="high" />
+              <figcaption>Roadside waste accumulation, Senegal · Original field photograph, August 2026</figcaption>
+            </figure>
           </div>
         </div>
       </section>
@@ -66,6 +67,23 @@ function CleanSenegal() {
           <p className="clean-lead">A clean environment should become a shared habit, not an occasional event.</p>
           <p>We propose a long-term coalition of municipalities, national institutions, residents, community leaders, media and businesses. Positive public messaging must be supported by dependable waste services and sustainable, paid local work.</p>
           <p>Consistency, constancy, continuity and sustainability are the four principles that guide the initiative.</p>
+        </div>
+      </section>
+
+      <section className="shell clean-section" aria-labelledby="clean-field-title">
+        <div className="clean-field-heading">
+          <div><p className="clean-eyebrow">On the ground</p><h2 id="clean-field-title">The reality we need to change</h2></div>
+          <p>These original photographs document environmental challenges in Senegal. They provide context for the initiative, not evidence of completed project activities.</p>
+        </div>
+        <div className="clean-field-grid">
+          <figure className="clean-field-photo">
+            <img src="/images/clean-senegal/public-road.webp" alt="Roadside public space with scattered waste and overgrown vegetation" width={1000} height={467} loading="lazy" decoding="async" />
+            <figcaption>Public roadside space and maintenance needs · August 2026</figcaption>
+          </figure>
+          <figure className="clean-field-photo">
+            <img src="/images/clean-senegal/discarded-waste.webp" alt="Discarded plastic containers and bags beside a masonry wall" width={374} height={800} loading="lazy" decoding="async" />
+            <figcaption>Discarded household waste · August 2026</figcaption>
+          </figure>
         </div>
       </section>
 
