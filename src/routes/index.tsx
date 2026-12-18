@@ -94,6 +94,17 @@ function Home() {
         </div>
       </section>
 
+      <section className="shell" id="initiatives" aria-labelledby="initiatives-title">
+        <div className="editorial-grid">
+          <SectionHeading id="initiatives-title" label={language === 'fr' ? 'Initiative phare en préparation' : 'Flagship initiative in development'} title="Clean Senegal 2032" />
+          <div className="impact-mission">
+            <h3>{language === 'fr' ? 'Des communautés propres, des perspectives durables' : 'Clean communities. Empowered people. Sustainable futures.'}</h3>
+            <p>{language === 'fr' ? 'Un projet national en cours de conception pour améliorer le cadre de vie, encourager la responsabilité environnementale et créer des emplois locaux durables.' : 'A proposed national movement for environmental citizenship, continuous awareness and sustainable employment for women and young adults.'}</p>
+            <a className="editorial-link" href="/initiatives/clean-senegal">{language === 'fr' ? 'Découvrir le projet (en anglais)' : 'Discover the initiative'}<ArrowRight size={16} aria-hidden="true" /></a>
+          </div>
+        </div>
+      </section>
+
       <section className="shell" id="impact" tabIndex={-1} aria-labelledby="impact-title">
         <div className="editorial-grid">
           <SectionHeading id="impact-title" label={t.impactLabel} title={t.impactTitle} description={t.impactIntro} />
