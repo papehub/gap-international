@@ -3,7 +3,7 @@ export const contactEmail = 'contact@gapinter.org'
 
 const en = {
   home: 'Home',
-  nav: ['Expertise', 'Approach', 'Impact', 'Insights & Resources', 'About', 'Contact'],
+  nav: ['Expertise', 'Approach', 'Initiatives', 'Impact', 'Insights & Resources', 'About', 'Contact'],
   skip: 'Skip to content',
   menu: 'Menu',
   mobileMenuDescription: 'Navigate the GAP International website.',
@@ -68,7 +68,7 @@ const en = {
 const fr: typeof en = {
   ...en,
   home: 'Accueil',
-  nav: ['Expertise', 'Approche', 'Impact', 'Ressources et perspectives', 'À propos', 'Contact'],
+  nav: ['Expertise', 'Approche', 'Initiatives', 'Impact', 'Ressources et perspectives', 'À propos', 'Contact'],
   skip: 'Aller au contenu',
   menu: 'Menu',
   footerNav: 'Navigation de pied de page',
