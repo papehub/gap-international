@@ -65,8 +65,8 @@ export const compliance: Record<Language, {
         {
           heading: 'Website inquiries',
           paragraphs: [
-            'When you submit, our server processes your name, email address, optional organization, topic and message. We use Resend to forward the inquiry to GAP’s OVHcloud mailbox. Replies go to the address you enter. You may also email us directly.',
-            'The copy option writes the draft to your device clipboard when you select it. Your device settings may retain or sync clipboard content. Avoid including sensitive information unrelated to your inquiry.',
+            'When the direct form is enabled and you submit it, our server processes your name, email address, optional organization, topic and message. We use Resend to forward the inquiry to GAP’s OVHcloud mailbox. Replies go to the address you enter. You may also email us directly.',
+            'The copy option writes the address or draft to your device clipboard when you select it. Your device settings may retain or sync clipboard content. Avoid including sensitive information unrelated to your inquiry.',
           ],
         },
         {
@@ -130,8 +130,8 @@ export const compliance: Record<Language, {
         {
           heading: 'Demandes en ligne',
           paragraphs: [
-            'À l’envoi, notre serveur traite vos nom, adresse e-mail, organisation (facultative), sujet et message. Resend transmet la demande à la boîte OVHcloud de GAP. Nous répondons à l’adresse indiquée. Vous pouvez aussi nous écrire directement.',
-            'Si vous choisissez de copier le texte, le brouillon est placé dans le presse-papiers de votre appareil. Selon vos réglages, il peut y être conservé ou synchronisé. Évitez de communiquer des informations sensibles sans rapport avec votre demande.',
+            'Lorsque le formulaire d’envoi direct est activé et que vous le soumettez, notre serveur traite vos nom, adresse e-mail, organisation (facultative), sujet et message. Resend transmet la demande à la boîte OVHcloud de GAP. Nous répondons à l’adresse indiquée. Vous pouvez aussi nous écrire directement.',
+            'Si vous choisissez de copier l’adresse ou le texte, le contenu est placé dans le presse-papiers de votre appareil. Selon vos réglages, il peut y être conservé ou synchronisé. Évitez de communiquer des informations sensibles sans rapport avec votre demande.',
           ],
         },
         {

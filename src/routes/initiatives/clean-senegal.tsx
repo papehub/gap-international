@@ -157,8 +157,8 @@ function CleanSenegal() {
         <h2>{tr('What could work on your street?','Et dans votre quartier ?')}</h2>
         <div className="clean-tabs">{examples.map((item,i)=><button type="button" key={item[0]} aria-pressed={i===selected} onClick={()=>setSelected(i)}>{item[lang]}</button>)}</div>
         <div className="clean-split" aria-live="polite">
-          <figure><a href={photoUrl(example[2])} target="_blank" rel="noreferrer"><img loading="lazy" src={photoUrl(example[2])} alt={example[5+lang]}/></a>
-          <figcaption><a href={'https://commons.wikimedia.org/wiki/File:'+example[2]}>{example[3]}</a> · <a href={license(example[4])}>{example[4]}</a></figcaption></figure>
+          <figure><a href={photoUrl(example[2])} target="_blank" rel="noreferrer"><img loading="lazy" src={"/images/clean-senegal/"+example[2]+".webp"} alt={example[5+lang]}/></a>
+          <figcaption><a href={'https://commons.wikimedia.org/wiki/File:'+example[2]}>{example[3]}</a> · <a href={license(example[4])}>{example[4]}</a> · {tr("Resized for web","Format web réduit")}</figcaption></figure>
           <div><h3>{example[5+lang]}</h3><p>{example[7+lang]}</p><aside><strong>{tr('A small test in Senegal','Un essai au Sénégal')}</strong>{example[9+lang]}</aside>
           {selected===2 && <a className="clean-link" href="https://commons.wikimedia.org/wiki/File:Launch_of_the_Environment_Week_2017-_Umuganda_at_Nyandungu_Wetland_-_34574217880.jpg">{tr('See community work in 2017','Voir les travaux communautaires en 2017')} ↗</a>}</div>
         </div>

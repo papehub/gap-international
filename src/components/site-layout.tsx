@@ -242,13 +242,39 @@ function InquiryForm({ language, subject, initialTopic }: { language: Language; 
     }
   }
 
-  async function copyDraft() {
+  async function copyDraft(value = draft) {
     try {
-      await navigator.clipboard.writeText(draft)
+      await navigator.clipboard.writeText(value)
       setCopyFeedback(t.copied)
     } catch {
       setCopyFeedback(t.copyFailed)
     }
+  }
+
+  if (import.meta.env.VITE_DIRECT_INQUIRIES !== 'enabled') {
+    return <>
+      <div className="modal-header">
+        <p className="kicker">{t.desk}</p>
+        <DialogTitle>{subject}</DialogTitle>
+        <DialogDescription>{fr
+          ? 'Écrivez-nous depuis votre messagerie. Indiquez votre nom et ce que vous souhaitez proposer.'
+          : 'Email us from your preferred account. Include your name and how you would like to get involved.'}</DialogDescription>
+      </div>
+      <div className="modal-body">
+        <p style={{fontSize:'1.15rem', userSelect:'all'}}>{contactEmail}</p>
+        <Button type="button" variant="link" onClick={() => copyDraft(contactEmail)}>
+          {fr ? 'Copier l’adresse e-mail' : 'Copy email address'}
+        </Button>
+        <p role="status">{copyFeedback === t.copyFailed
+          ? (fr ? 'Sélectionnez et copiez l’adresse ci-dessus.' : 'Select and copy the address above.')
+          : copyFeedback}</p>
+        <a className="editorial-link inquiry-policy" href={'mailto:' + contactEmail + '?subject=' + encodeURIComponent(subject)}>
+          {fr ? 'Ouvrir ma messagerie' : 'Open my email app'} ↗
+        </a>
+        <p>{fr ? 'Vérifiez le compte expéditeur et envoyez le message dans votre messagerie.'
+          : 'Check your sending account and press Send in your email app.'}</p>
+      </div>
+    </>
   }
 
   return <>
@@ -282,7 +308,7 @@ function InquiryForm({ language, subject, initialTopic }: { language: Language; 
       {state === 'failed' && <div className="draft wide">
         <p role="alert">{t.draftStatus} <a href={'mailto:' + contactEmail}>{contactEmail}</a></p>
         <Textarea aria-label={t.copy} readOnly rows={4} value={draft} />
-        <Button type="button" variant="link" onClick={copyDraft}>{t.copy}</Button><span role="status">{copyFeedback}</span>
+        <Button type="button" variant="link" onClick={() => copyDraft()}>{t.copy}</Button><span role="status">{copyFeedback}</span>
       </div>}
     </form>}
   </>

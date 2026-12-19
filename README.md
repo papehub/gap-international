@@ -16,3 +16,5 @@ requests per minute per IP. Without credentials, visitors can copy their inquiry
 and send it directly. Static-only hosting cannot deliver the form.
 Before merging, verify receipt in contact@gapinter.org with a consenting tester
 and verify Reply opens the tester's address. A 202 only means provider acceptance.
+
+The default is a copyable email address and explicit compose link. Set VITE_DIRECT_INQUIRIES=enabled at build time only after configuring delivery and abuse controls. Verify in preview before enabling in production.
