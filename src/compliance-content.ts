@@ -63,9 +63,9 @@ export const compliance: Record<Language, {
           paragraphs: [`${operator}, is the controller for inquiries. The registered establishment is in Keur Guilaye, Commune de Keur Moussa, Thiès, Senegal. GAP uses the information to review your inquiry, reply and follow up on the services or collaboration you ask about.`],
         },
         {
-          heading: 'Inquiries and email drafts',
+          heading: 'Website inquiries',
           paragraphs: [
-            'The draft form asks for name, work email, organization, topic and message. These fields are needed to use the form. You can also email us directly. The form prepares the message in your browser and passes it to your chosen email app. There is no form submission to a GAP website server. Your email app or provider may save a draft. GAP receives the inquiry when you send the message.',
+            'When you submit, our server processes your name, email address, optional organization, topic and message. We use Resend to forward the inquiry to GAP’s OVHcloud mailbox. Replies go to the address you enter. You may also email us directly.',
             'The copy option writes the draft to your device clipboard when you select it. Your device settings may retain or sync clipboard content. Avoid including sensitive information unrelated to your inquiry.',
           ],
         },
@@ -128,9 +128,9 @@ export const compliance: Record<Language, {
           paragraphs: [`${operatorFr}, est le responsable du traitement des demandes. L’établissement enregistré est situé à Keur Guilaye, Commune de Keur Moussa, Thiès, Sénégal. GAP utilise ces informations pour examiner votre demande, y répondre et assurer le suivi des prestations ou collaborations qui vous intéressent.`],
         },
         {
-          heading: 'Demandes et brouillons de courriel',
+          heading: 'Demandes en ligne',
           paragraphs: [
-            'Le formulaire demande votre nom, votre adresse professionnelle, votre organisation, le sujet et votre message. Ces champs sont nécessaires pour préparer le brouillon. Vous pouvez aussi nous écrire directement. Le formulaire prépare le message dans votre navigateur et le transmet à la messagerie de votre choix. Il n’envoie pas de formulaire à un serveur web de GAP. Votre messagerie peut enregistrer le brouillon. GAP reçoit la demande lorsque vous envoyez le courriel.',
+            'À l’envoi, notre serveur traite vos nom, adresse e-mail, organisation (facultative), sujet et message. Resend transmet la demande à la boîte OVHcloud de GAP. Nous répondons à l’adresse indiquée. Vous pouvez aussi nous écrire directement.',
             'Si vous choisissez de copier le texte, le brouillon est placé dans le presse-papiers de votre appareil. Selon vos réglages, il peut y être conservé ou synchronisé. Évitez de communiquer des informations sensibles sans rapport avec votre demande.',
           ],
         },

@@ -206,24 +206,39 @@ function InquiryForm({ language, subject, initialTopic }: { language: Language; 
   const t = copy[language]
   const [draft, setDraft] = useState('')
   const [copyFeedback, setCopyFeedback] = useState('')
-  const emailLink = useRef<HTMLAnchorElement>(null)
+  const [state, setState] = useState<'ready' | 'sending' | 'accepted' | 'failed'>('ready')
+  const attempt = useRef({ payload: '', id: '' })
+  const busy = useRef(false)
+  const fr = language === 'fr'
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    if (busy.current || state === 'accepted') return
+    busy.current = true
     const values = new FormData(event.currentTarget)
-    const body = [
-      t.topic + ': ' + values.get('topic'),
-      t.name + ': ' + values.get('name'),
-      t.email + ': ' + values.get('email'),
-      t.organization + ': ' + values.get('organization'),
-      '',
-      String(values.get('message')),
-    ].join('\r\n')
-    setDraft(body)
+    const field = (name: string) => String(values.get(name) ?? '').trim()
+    const data = { subject, name: field('name'), email: field('email'),
+      organization: field('organization'), topic: field('topic'),
+      message: field('message'), website: field('website') }
+    const payload = JSON.stringify(data)
+    setDraft([subject, data.topic, data.name, data.email, data.organization, '', data.message].join('\n'))
     setCopyFeedback('')
-    if (emailLink.current) {
-      emailLink.current.href = 'mailto:' + contactEmail + '?subject=' + encodeURIComponent('GAP International | ' + subject) + '&body=' + encodeURIComponent(body)
-      emailLink.current.click()
+    setState('sending')
+    try {
+      if (attempt.current.payload !== payload) {
+        attempt.current = { payload, id: crypto.randomUUID() }
+      }
+      const response = await fetch('/api/contact', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...data, id: attempt.current.id }),
+        signal: AbortSignal.timeout(15000),
+      })
+      if (response.status !== 202 || (await response.json()).accepted !== true) throw Error()
+      setState('accepted')
+    } catch {
+      setState('failed')
+    } finally {
+      busy.current = false
     }
   }
 
@@ -242,10 +257,16 @@ function InquiryForm({ language, subject, initialTopic }: { language: Language; 
       <DialogTitle>{t.inquiry}</DialogTitle>
       <DialogDescription>{t.formIntro}</DialogDescription>
     </div>
-    <form className="modal-body inquiry-form" onSubmit={submit}>
+    {state === 'accepted' ? <div className="modal-body" role="status">
+      {fr ? 'Votre demande a été acceptée pour envoi à GAP. Merci !' : 'Thank you. Your inquiry was accepted for delivery to GAP.'}
+    </div> : <form className="modal-body inquiry-form" onSubmit={submit} aria-busy={state === 'sending'}
+      onChange={() => { if (state === 'failed') setState('ready') }}>
+      <fieldset disabled={state === 'sending'} style={{display: 'contents'}}>
+      <input hidden name="website" autoComplete="off" tabIndex={-1} />
+      <p className="wide">{fr ? 'Nous vous répondrons à l’adresse indiquée.' : 'We’ll reply to the email address you enter.'}</p>
       <label>{t.name}<Input autoComplete="name" name="name" required maxLength={120} placeholder={t.placeholders[0]} /></label>
       <label>{t.email}<Input autoComplete="email" name="email" type="email" required maxLength={200} placeholder={t.placeholders[1]} /></label>
-      <label>{t.organization}<Input autoComplete="organization" name="organization" required maxLength={160} placeholder={t.placeholders[2]} /></label>
+      <label>{t.organization}<Input autoComplete="organization" name="organization" maxLength={160} placeholder={t.placeholders[2]} /></label>
       <div className="form-field">
         <label htmlFor="inquiry-topic">{t.topic}</label>
         <Select name="topic" defaultValue={t.topics[initialTopic]} required>
@@ -255,13 +276,14 @@ function InquiryForm({ language, subject, initialTopic }: { language: Language; 
       </div>
       <label className="wide">{t.message}<Textarea name="message" rows={4} required maxLength={1200} placeholder={t.placeholders[3]} /></label>
       <a className="wide editorial-link inquiry-policy" href="/privacy">{t.privacyPolicy}</a>
-      <Button className="wide inquiry-submit" type="submit">{t.draft}</Button>
-      <a ref={emailLink} hidden tabIndex={-1} />
-      {draft && <div className="draft wide">
-        <p role="status">{t.draftStatus}</p>
-        <Textarea aria-label={t.draft} readOnly rows={4} value={draft} />
+      <Button className="wide inquiry-submit" type="submit" disabled={state === 'sending'}>{state === 'sending' ? (fr ? 'Envoi…' : 'Sending…') : t.draft}</Button>
+
+      </fieldset>
+      {state === 'failed' && <div className="draft wide">
+        <p role="alert">{t.draftStatus} <a href={'mailto:' + contactEmail}>{contactEmail}</a></p>
+        <Textarea aria-label={t.copy} readOnly rows={4} value={draft} />
         <Button type="button" variant="link" onClick={copyDraft}>{t.copy}</Button><span role="status">{copyFeedback}</span>
       </div>}
-    </form>
+    </form>}
   </>
 }
