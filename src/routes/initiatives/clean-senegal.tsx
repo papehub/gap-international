@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
 import { ArrowRight, LockKeyhole } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -23,6 +24,10 @@ const pillarsEn = [
 ] as const
 
 const opportunitiesEn = [
+  ['Residents and neighborhood leaders','Suggest a street and tell us who collects waste there, how often and what goes wrong.'],
+  ['Waste operators and recyclers','Help verify collection routes, acceptable materials, costs and backup options for a missed pickup.'],
+  ['Universities','Review the study design, pair student teams with local mentors and help evaluate the findings.'],
+  ['Senegalese diaspora','Contribute a short video you own or introduce a researcher, trainer or operator.'],
   ['Public institutions & municipalities', 'Co-design pilots, coordinate reliable collection and maintenance, and establish local oversight.'],
   ['Media & creative partners', 'Contribute airtime, production, storytelling and sustained audience engagement.'],
   ['Corporate sponsors & funders', 'Support recurring operations, local employment and measurable community improvements.'],
@@ -61,6 +66,10 @@ const pillarsFr = [
 ] as const
 
 const opportunitiesFr = [
+  ['Habitants et responsables de quartier','Proposez une rue et indiquez qui y collecte les déchets, à quelle fréquence et avec quelles difficultés.'],
+  ['Opérateurs et récupérateurs','Vérifiez les circuits, les matières acceptées, les coûts et les solutions de secours si une collecte est manquée.'],
+  ['Universités','Examinez le protocole, associez les étudiants à des encadrants locaux et contribuez à l’évaluation.'],
+  ['Diaspora sénégalaise','Proposez une courte vidéo dont vous détenez les droits ou présentez un chercheur, un formateur ou un opérateur.'],
   [
     "Institutions publiques et collectivités",
     "Concevoir ensemble les projets pilotes, organiser des services de collecte et d’entretien fiables et assurer un suivi local."
@@ -79,9 +88,30 @@ const opportunitiesFr = [
   ]
 ] as const
 
+const examples=[
+['Ghana','Ghana','Collecting_Plastic_Pollution_in_Ghana.jpg','Fquasie','CC BY-SA 4.0','One small stretch of street','Un petit bout de rue','At Ghana’s Regional Maritime University, volunteers collect plastic litter by hand. A small group can start with one familiar spot.','À la Regional Maritime University au Ghana, des bénévoles ramassent les plastiques à la main. Un petit groupe peut commencer par un lieu familier.','In Keur Guilaye, ask three neighbors to choose one stretch outside their homes. Confirm where the bags will go, then spend 15 minutes together each week. Check the same spot after a month.','À Keur Guilaye, trois voisins pourraient choisir un bout de rue devant chez eux. Après avoir vérifié où déposer les sacs, ils y consacreraient 15 minutes par semaine. Au bout d’un mois, la rue reste-t-elle propre ?'],
+['Indonesia','Indonésie','Bank_Sampah_Induk_Kebumen.jpg','DARMAS BS 9','CC BY-SA 4.0','One shop, one sack','Une boutique, un sac','At Indonesian waste banks, neighbors bring sorted recyclables to be weighed and recorded. This is the entrance to the waste bank in Kebumen.','Dans les banques de déchets indonésiennes, les habitants apportent des matières triées. Chaque dépôt est pesé et enregistré. Voici l’entrée de celle de Kebumen.','Ask a local recycler which bottles they accept and when they can collect one sack. Once agreed, one willing shopkeeper and five families could try a single pickup before collecting more.','Demander à un récupérateur quelles bouteilles il accepte et quand il peut enlever un sac. Une fois d’accord, un boutiquier volontaire et cinq familles pourraient tester un premier enlèvement avant de recommencer.'],
+['Rwanda','Rwanda','Nyandungu_Entry.jpg','Fikiri-jenly','CC0','A wetland becomes a park','Un marais devient un parc','In Kigali, residents joined community work at Nyandungu in 2017. The restored wetland now welcomes walkers and cyclists.','En 2017, des habitants de Kigali ont participé aux travaux communautaires à Nyandungu. Le marais restauré accueille aujourd’hui promeneurs et cyclistes.','Which space in Keur Guilaye could become a garden? Who could maintain it year-round?','Quel espace à Keur Guilaye pourrait devenir un jardin ? Qui pourrait l’entretenir toute l’année ?'],
+['Japan','Japon','Kamikatsucho-zero-waste-center.jpeg','Wikimedia Commons','CC0','A second life for everyday objects','Une seconde vie pour nos objets','At Kamikatsu’s Zero Waste Center, residents can give useful items another home through the Kurukuru reuse shop.','Au centre zéro déchet de Kamikatsu, les habitants peuvent donner une seconde vie à leurs objets grâce à la boutique de réemploi Kurukuru.','Could a neighborhood cooperative run a weekly exchange for tools, books and household goods?','Une coopérative de quartier pourrait-elle organiser chaque semaine une bourse aux outils, livres et articles ménagers ?'],
+['Germany','Allemagne','Pfandautomat-edeka-bottle-return-machine.jpg','Nicolas Bouliane','CC BY-SA 4.0','A reason to bring bottles back','Une bonne raison de rapporter ses bouteilles','At participating stores, shoppers return eligible containers to a machine and get their deposit back.','Dans les magasins participants, les clients rapportent les emballages consignés à un automate pour récupérer leur consigne.','Could local shops test a simple bottle return with a beverage supplier, starting with a hand count?','Des boutiques pourraient-elles tester la consigne avec un fournisseur de boissons, en commençant par un comptage manuel ?']];
+
+const directories: Record<string,string> = {
+  "Collecting_Plastic_Pollution_in_Ghana.jpg": "7/7a/",
+  "Pfandautomat-edeka-bottle-return-machine.jpg": "f/fc/",
+  "Launch_of_the_Environment_Week_2017-_Umuganda_at_Nyandungu_Wetland_-_34574217880.jpg": "1/10/",
+  "Bank_Sampah_Induk_Kebumen.jpg": "6/64/",
+  "Kamikatsucho-zero-waste-center.jpeg": "6/63/",
+  "Nyandungu_Entry.jpg": "3/38/"
+}
+const photoUrl = (file:string) => 'https://upload.wikimedia.org/wikipedia/commons/'+directories[file]+file
+const license = (name:string) => 'https://creativecommons.org/'+(name==='CC0'?'publicdomain/zero/1.0/':'licenses/by-sa/4.0/')
+
 function CleanSenegal() {
+  const [selected, setSelected] = useState(0)
+  const example = examples[selected]
   const { language, consult } = useSite()
   const tr = (en: string, fr: string) => language === 'fr' ? fr : en
+  const lang = language === "fr" ? 1 : 0
   const pillars = language === 'fr' ? pillarsFr : pillarsEn
   const opportunities = language === 'fr' ? opportunitiesFr : opportunitiesEn
   return (
@@ -91,11 +121,12 @@ function CleanSenegal() {
           <div>
             <p className="clean-eyebrow">{tr("A GAP International initiative · In development", "Une initiative de GAP International · En cours de conception")}</p>
             <h1>{tr("Clean Senegal ", "Sénégal Propre ")}<span>2032</span></h1>
-            <p className="clean-tagline">{tr("Clean communities.", "Des communautés propres.")}<br />{tr("Empowered people.", "Des citoyens autonomes.")}<br />{tr("Sustainable futures.", "Un avenir durable.")}</p>
-            <p className="clean-intro">{tr("A proposed national movement to change everyday environmental habits, improve public spaces and create lasting economic opportunities across Senegal.", "Un projet de mouvement national pour transformer les habitudes environnementales au quotidien, améliorer les espaces publics et créer des opportunités économiques durables partout au Sénégal.")}</p>
+            <p className="clean-tagline">{tr('What happens the day after a cleanup?', 'Et le lendemain du nettoyage ?')}</p>
+            <p className="clean-intro">{tr('Our proposal brings residents, researchers and waste operators together to keep streets clean year-round, create paid local work and share what works across Senegal.', 'Notre projet réunit habitants, chercheurs et professionnels des déchets pour garder les rues propres toute l’année, créer des emplois locaux et partager les solutions efficaces à travers le Sénégal.')}</p>
             <div className="clean-actions">
+              <a className="clean-link" href="#ideas">{tr("Five ideas from abroad","Cinq idées venues d’ailleurs")} ↓</a>
               <Button className="clean-primary" type="button" onClick={(event) => consult(event, tr('Clean Senegal 2032 — Partnership inquiry', 'Sénégal Propre 2032 — Demande de partenariat'), 3)}>{tr("Become a partner ", "Devenir partenaire ")}<ArrowRight size={18} aria-hidden="true" /></Button>
-              <a className="clean-link" href="#clean-strategy">{tr("Explore the strategy ", "Découvrir la stratégie ")}<ArrowRight size={16} aria-hidden="true" /></a>
+              <a className="clean-link" href="#research">{tr("Explore the field study ", "Découvrir l’étude ")}<ArrowRight size={16} aria-hidden="true" /></a>
             </div>
           </div>
           <div className="clean-hero-visual">
@@ -113,6 +144,25 @@ function CleanSenegal() {
         <div><strong>{tr("7 pillars", "7 piliers")}</strong><span>{tr("One integrated strategy", "Une stratégie intégrée")}</span></div>
       </section>
 
+      <section className="shell clean-section clean-split" id="research">
+        <div><p className="clean-eyebrow">{tr('An invitation to universities','Un appel aux universités')}</p>
+        <h2>{tr('A year after cleanup day, what keeps a street clean?', 'Un an après le nettoyage, comment garder une rue propre ?')}</h2></div>
+        <div><p className="clean-lead">{tr('We invite Senegalese and international researchers to design a field study with residents and waste workers.', 'Nous invitons les chercheurs sénégalais et internationaux à concevoir une étude de terrain avec les habitants et les professionnels des déchets.')}</p>
+        <p>{tr('We propose two settings to assess first, Keur Guilaye in the commune of Keur Moussa and an urban neighborhood in Dakar. Residents would select observation points and record conditions before work begins, then after 7, 30, 90 and 365 days.', 'Nous proposons d’étudier deux terrains, Keur Guilaye dans la commune de Keur Moussa et un quartier urbain de Dakar. Les habitants choisiraient les lieux à observer avant le début des activités, puis à 7, 30, 90 et 365 jours.')}</p>
+        <p>{tr('Can a weekly Wolof radio reminder tied to a confirmed pickup reduce dumping? Compare similar streets, log missed collections and costs, and share findings with residents first. A missed truck calls for a different response than a missed message.', 'Un rappel hebdomadaire en wolof à la radio, lié à une collecte confirmée, peut-il réduire les dépôts sauvages ? Comparons des rues similaires, relevons les collectes manquées et les coûts, puis présentons les résultats aux habitants en premier. Si le camion ne passe pas, un rappel de plus ne suffit pas.')}</p>
+        <button type="button" className="clean-link" onClick={e=>consult(e,tr('Clean Senegal 2032 — Research collaboration','Sénégal Propre 2032 — Collaboration scientifique'),3)}>{tr('Propose a research collaboration','Proposer une collaboration scientifique')} ↗</button></div>
+      </section>
+      <section className="shell clean-section clean-gallery" id="ideas">
+        <p className="clean-eyebrow">{tr('From around the world','Regards sur le monde')}</p>
+        <h2>{tr('What could work on your street?','Et dans votre quartier ?')}</h2>
+        <div className="clean-tabs">{examples.map((item,i)=><button type="button" key={item[0]} aria-pressed={i===selected} onClick={()=>setSelected(i)}>{item[lang]}</button>)}</div>
+        <div className="clean-split" aria-live="polite">
+          <figure><a href={photoUrl(example[2])} target="_blank" rel="noreferrer"><img loading="lazy" src={photoUrl(example[2])} alt={example[5+lang]}/></a>
+          <figcaption><a href={'https://commons.wikimedia.org/wiki/File:'+example[2]}>{example[3]}</a> · <a href={license(example[4])}>{example[4]}</a></figcaption></figure>
+          <div><h3>{example[5+lang]}</h3><p>{example[7+lang]}</p><aside><strong>{tr('A small test in Senegal','Un essai au Sénégal')}</strong>{example[9+lang]}</aside>
+          {selected===2 && <a className="clean-link" href="https://commons.wikimedia.org/wiki/File:Launch_of_the_Environment_Week_2017-_Umuganda_at_Nyandungu_Wetland_-_34574217880.jpg">{tr('See community work in 2017','Voir les travaux communautaires en 2017')} ↗</a>}</div>
+        </div>
+      </section>
       <section className="shell clean-section clean-split" aria-labelledby="clean-mission">
         <div><p className="clean-eyebrow">{tr("Our purpose", "Notre ambition")}</p><h2 id="clean-mission">{tr("Beyond a cleanup campaign", "Au-delà d’une campagne de nettoyage")}</h2></div>
         <div>
@@ -183,11 +233,18 @@ function CleanSenegal() {
         </div>
       </section>
 
+      <section className="shell clean-section clean-split" id="continuity">
+        <div><p className="clean-eyebrow">{tr('Independent and nonpartisan','Indépendance et neutralité politique')}</p><h2>{tr('Who keeps it going?', 'Qui prend le relais ?')}</h2></div>
+        <div><p className="clean-lead">{tr('Each pilot would name a local lead and a backup, agree on a collection route and secure funds for paid work before launch.', 'Avant le lancement, chaque site désignerait un responsable local et son suppléant, conviendrait d’un circuit de collecte et garantirait le financement des emplois prévus.')}</p>
+        <p>{tr('We would check existing plans with the commune, SONAGED, PROMOGED and local collectors. We would build on SETAL SUNU GOX by following the same locations between mobilization days.', 'Nous vérifierions les dispositifs existants avec la commune, la SONAGED, le PROMOGED et les collecteurs locaux. Pour prolonger la démarche de SETAL SUNU GOX, nous suivrions les mêmes lieux entre les journées de mobilisation.')}</p>
+        <p>{tr('Community representatives would review costs and missed pickups quarterly. Independent financial review, multiple sponsors and written handover plans would help work continue through leadership changes.', 'Chaque trimestre, des représentants des habitants examineraient les coûts et les collectes manquées. Un contrôle financier indépendant, plusieurs financeurs et des consignes de passation écrites favoriseraient la continuité en cas de changement de direction.')}</p>
+        <p>{tr('Once results hold and costs are understood, a participating community could mentor a neighboring one for six months.', 'Une fois les résultats durables et les coûts connus, une communauté pourrait accompagner une localité voisine pendant six mois.')}</p></div>
+      </section>
       <section className="shell clean-section" id="clean-partners" aria-labelledby="clean-partner-title">
         <p className="clean-eyebrow">{tr("A national coalition", "Une coalition nationale")}</p><h2 id="clean-partner-title">{tr("Build this with us", "Construisons ensemble")}</h2>
         <p className="clean-partner-intro">{tr("We invite dialogue with the City of Dakar, municipalities, SONAGED (the national integrated waste management company), community leaders, media, businesses, funders and international development organizations.", "Nous invitons la Ville de Dakar, les communes, la Société nationale de gestion intégrée des déchets (SONAGED), les responsables communautaires, les médias, les entreprises, les bailleurs et les organismes internationaux de développement à engager le dialogue.")}</p>
         <ul className="clean-partner-grid" role="list">
-          {opportunities.map(([title, description]) => <li key={title}><h3>{title}</h3><p>{description}</p></li>)}
+          {opportunities.map(([title, description]) => <li key={title}><h3>{title}</h3><p>{description}</p><button type="button" className="clean-link" onClick={e=>consult(e,tr('Clean Senegal 2032','Sénégal Propre 2032')+' — '+title,3)}>{tr('Start a conversation','Prendre contact')} ↗</button></li>)}
         </ul>
         <div className="clean-resource">
           <LockKeyhole size={26} aria-hidden="true"/>

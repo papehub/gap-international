@@ -68,3 +68,14 @@
   .clean-field-heading, .clean-field-grid { grid-template-columns: minmax(0,1fr); }
   .clean-field-grid figure:last-child img { aspect-ratio: 4 / 3; }
 }
+
+.clean-tabs{display:flex;gap:.65rem;flex-wrap:wrap;margin:1.7rem 0}
+.clean-tabs button{padding:.6rem 1rem;border:1px solid var(--clean-green);border-radius:2rem;cursor:pointer}
+.clean-tabs button[aria-pressed=true]{background:var(--clean-deep);color:white}
+.clean-gallery img{max-height:430px;object-fit:contain;width:100%;background:var(--clean-pale)}
+.clean-gallery figcaption{font-size:.84rem;margin:.5rem 0}
+.clean-gallery a{text-decoration:underline}
+.clean-gallery aside{border-left:4px solid #c69932;padding:1rem;background:var(--clean-pale);margin-top:1.2rem}
+.clean-gallery aside strong{display:block;margin-bottom:.5rem}
+.clean-page section[id]{scroll-margin-top:95px}
+.clean-page .clean-link{cursor:pointer}
