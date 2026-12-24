@@ -47,6 +47,8 @@ test('verified question uses bounded Responses API and returns only answer text'
     assert.equal(init.headers.authorization, 'Bearer mock-key-not-real')
     const body = JSON.parse(init.body)
     assert.equal(body.model,'gpt-6-luna')
+    assert.match(body.instructions, /^You are RAMA, the fictional AI guide/)
+    assert.doesNotMatch(body.instructions, /founder.s daughter|\bAnta\b/)
     assert.equal(body.store,false)
     assert.equal(body.max_output_tokens,300)
     assert.match(body.input[0].content,/Quels ateliers/)

@@ -476,7 +476,7 @@ button { cursor: pointer; }
   .science-feature, .impact-feature { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Anta: opt-in, inline Q&A matching the existing editorial system. */
+/* RAMA: opt-in, inline Q&A matching the existing editorial system. */
 .anta-section { scroll-margin-top: 7rem; }
 .anta-panel { min-width: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: clamp(1rem, 3vw, 2rem); }
 .anta-panel p { margin: 0 0 .9rem; }
@@ -496,7 +496,7 @@ button { cursor: pointer; }
 .anta-verification { max-width: 100%; overflow-x: auto; }
 
 .anta-identity { display: flex; align-items: center; gap: .75rem; margin-bottom: 1rem; }
-.anta-avatar { flex: none; display: block; width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); }
+.anta-avatar { flex: none; display: block; width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); background: #e3edf1; }
 .anta-identity-text { display: grid; align-content: center; gap: .1rem; }
-.anta-identity-text strong { font-size: 1.05rem; font-weight: 600; line-height: 1.3; }
+.anta-identity-text strong { font-family: var(--serif); font-size: 1.65rem; font-weight: 650; letter-spacing: .12em; line-height: 1.15; }
 .anta-identity-text span { font-size: .8rem; color: var(--muted); line-height: 1.4; }

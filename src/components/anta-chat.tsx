@@ -33,22 +33,22 @@ function loadTurnstile() {
 }
 const words = {
   fr: {
-    title: 'Une question ? Demandez à Anta.',
-    intro: 'Anta est notre assistante virtuelle. Découvrez nos services, nos ateliers et nos initiatives en français ou en anglais.',
-    start: 'Discuter avec Anta', label: 'Votre question', placeholder: 'Par exemple, quels ateliers proposez-vous ?',
-    send: 'Envoyer', waiting: 'Anta vous répond…', privacy: 'Anta utilise une IA. Vos questions sont transmises à OpenAI pour obtenir une réponse. Ne communiquez aucune donnée personnelle ou confidentielle.',
-    note: 'Chaque question est traitée séparément. Anta peut se tromper.',
-    verify: 'Vérification de sécurité requise.', failure: 'Anta est momentanément indisponible. Réessayez ou écrivez à contact@gapinter.org.',
+    title: 'Une question ? Demandez à RAMA.',
+    intro: 'RAMA est notre assistante virtuelle. Découvrez nos services, nos ateliers et nos initiatives en français ou en anglais.',
+    start: 'Discuter avec RAMA', label: 'Votre question', placeholder: 'Par exemple, quels ateliers proposez-vous ?',
+    send: 'Envoyer', waiting: 'RAMA vous répond…', privacy: 'RAMA utilise une IA. Vos questions sont transmises à OpenAI pour obtenir une réponse. Ne communiquez aucune donnée personnelle ou confidentielle.',
+    note: 'Chaque question est traitée séparément. RAMA peut se tromper.',
+    verify: 'Vérification de sécurité requise.', failure: 'RAMA est momentanément indisponible. Réessayez ou écrivez à contact@gapinter.org.',
     privacyLink: 'Confidentialité', limit: 'Cette session est terminée. Vous pouvez nous écrire à contact@gapinter.org.',
     retry: 'Relancer la vérification', you: 'Vous', 
   },
   en: {
-    title: 'Have a question? Ask Anta.',
-    intro: 'Anta is our virtual guide. Explore our services, workshops and initiatives in English or French.',
-    start: 'Chat with Anta', label: 'Your question', placeholder: 'For example, what workshops do you offer?',
-    send: 'Send', waiting: 'Anta is replying…', privacy: 'Anta uses AI. Your questions are sent to OpenAI to generate a response. Please do not share personal or confidential information.',
-    note: 'Each question is handled separately. Anta may make mistakes.',
-    verify: 'Security verification required.', failure: 'Anta is temporarily unavailable. Try again or email contact@gapinter.org.',
+    title: 'Have a question? Ask RAMA.',
+    intro: 'RAMA is our virtual guide. Explore our services, workshops and initiatives in English or French.',
+    start: 'Chat with RAMA', label: 'Your question', placeholder: 'For example, what workshops do you offer?',
+    send: 'Send', waiting: 'RAMA is replying…', privacy: 'RAMA uses AI. Your questions are sent to OpenAI to generate a response. Please do not share personal or confidential information.',
+    note: 'Each question is handled separately. RAMA may make mistakes.',
+    verify: 'Security verification required.', failure: 'RAMA is temporarily unavailable. Try again or email contact@gapinter.org.',
     privacyLink: 'Privacy policy', limit: 'This session has ended. You can email us at contact@gapinter.org.',
     retry: 'Retry verification', you: 'You',
   },
@@ -58,7 +58,7 @@ const siteKey = (import.meta.env.VITE_ANTA_TURNSTILE_SITE_KEY as string | undefi
 export const antaVisible = import.meta.env.VITE_ANTA_ENABLED === 'enabled' && Boolean(siteKey)
 
 export function AntaChat({ language }: { language: Language }) {
-  // Anta starts in French independently of the website's initial language.
+  // RAMA starts in French independently of the website's initial language.
   const [answerLanguage, setAnswerLanguage] = useState<Language>('fr')
   const t = words[language]
   const ui = words[answerLanguage]
@@ -123,13 +123,13 @@ export function AntaChat({ language }: { language: Language }) {
   }
   if (!antaVisible) return null
   return (
-    <section id="anta" className="editorial-article-row anta-section" aria-labelledby="anta-title">
+    <section id="rama" className="editorial-article-row anta-section" aria-labelledby="anta-title">
       <h2 id="anta-title">{t.title}</h2>
       <div className="anta-panel">
         <div className="anta-identity">
-          <img className="anta-avatar" src="/images/anta-avatar.webp" alt="" width={56} height={56} loading="lazy" decoding="async" />
+          <img className="anta-avatar" src="/images/rama-avatar.png" alt="" width={64} height={64} loading="lazy" decoding="async" />
           <div className="anta-identity-text">
-            <strong>Anta</strong>
+            <strong>RAMA</strong>
             <span>{language === 'fr' ? 'Assistante virtuelle IA' : 'AI Assistant'}</span>
           </div>
         </div>
@@ -141,12 +141,12 @@ export function AntaChat({ language }: { language: Language }) {
               <button type="button" aria-pressed={answerLanguage === 'en'} onClick={() => setAnswerLanguage('en')}>English</button>
             </div>
             <p className="anta-notice">{ui.privacy} <a href="/privacy" className="editorial-link">{ui.privacyLink}</a></p>
-            <div className="anta-messages" role="log" aria-live="polite" aria-label="Anta">
-              <p className="anta-bubble"><strong>Anta</strong><br />{answerLanguage === 'fr' ? 'Bonjour ! Comment puis-je vous aider ?' : 'Hello! How can I help you?'}</p>
+            <div className="anta-messages" role="log" aria-live="polite" aria-label="RAMA">
+              <p className="anta-bubble"><strong>RAMA</strong><br />{answerLanguage === 'fr' ? 'Bonjour ! Comment puis-je vous aider ?' : 'Hello! How can I help you?'}</p>
               {exchanges.map((item, i) => (
                 <div key={i} className="anta-exchange">
                   <p className="anta-bubble anta-user"><strong>{ui.you}</strong><br />{item.question}</p>
-                  <p className="anta-bubble"><strong>Anta</strong><br />{item.answer}</p>
+                  <p className="anta-bubble"><strong>RAMA</strong><br />{item.answer}</p>
                 </div>
               ))}
             </div>

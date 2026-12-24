@@ -19,7 +19,13 @@ and verify Reply opens the tester's address. A 202 only means provider acceptanc
 
 The default is a copyable email address and explicit compose link. Set VITE_DIRECT_INQUIRIES=enabled at build time only after configuring delivery and abuse controls. Verify in preview before enabling in production.
 
-## Anta bilingual AI Q&A (disabled by default)
+## RAMA bilingual AI Q&A (disabled by default)
+
+The public assistant is branded RAMA. The existing `/api/anta` endpoint,
+Turnstile action `anta`, and `ANTA_*` / `VITE_ANTA_*` environment variables
+are intentionally retained for compatibility with the configured security controls.
+
+RAMA avatar: [African Woman with Patterned Headwrap and Hoop Earrings](https://freesvg.org/african-woman-with-patterned-headwrap-and-hoop-earrings), published by OpenClipart via FreeSVG, CC0 public domain.
 
 The website is primarily on Cloudflare Pages. The same-origin API is
 `functions/api/anta.js` on Pages and `api/anta.js` on Vercel.
@@ -28,7 +34,7 @@ protected Vercel preview or store the key on Cloudflare for the live site.
 Do not put credentials in source, VITE_* variables, or a chat message.
 
 For a restricted preview:
-- Create a dedicated OpenAI project and a restricted API key for Anta.
+- Create a dedicated OpenAI project and a restricted API key for RAMA.
 - Add server-only `OPENAI_API_KEY` and `ANTA_TURNSTILE_SECRET` as encrypted
   secrets in that preview hosting environment. Create a Turnstile widget
   restricted to the exact approved hostname.
