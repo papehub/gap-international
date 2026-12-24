@@ -140,7 +140,7 @@ export function AntaChat({ language }: { language: Language }) {
               <button type="button" aria-pressed={answerLanguage === 'fr'} onClick={() => setAnswerLanguage('fr')}>Français</button>
               <button type="button" aria-pressed={answerLanguage === 'en'} onClick={() => setAnswerLanguage('en')}>English</button>
             </div>
-            <p className="anta-notice">{ui.privacy}</p>
+            <p className="anta-notice">{ui.privacy} <a href="/privacy" className="editorial-link">{ui.privacyLink}</a></p>
             <div className="anta-messages" role="log" aria-live="polite" aria-label="Anta">
               <p className="anta-bubble"><strong>Anta</strong><br />{answerLanguage === 'fr' ? 'Bonjour ! Comment puis-je vous aider ?' : 'Hello! How can I help you?'}</p>
               {exchanges.map((item, i) => (
