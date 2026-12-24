@@ -1,3 +1,4 @@
+import { AntaChat } from '@/components/anta-chat'
 import { useSite } from '@/components/site-layout'
 import { resources } from '@/resource-content'
 import type { Resource } from '@/resource-content'
@@ -39,6 +40,8 @@ export function ResourcesPage() {
             <button type="button" className="editorial-link" onClick={(event) => consult(event, workshop.title, 1)}>{workshop.action}</button>
           </div>
         </section>
+
+        <AntaChat language={language} />
 
         <section className="editorial-article-row" aria-labelledby="insights-title">
           <h2 id="insights-title">{t.insightsTitle}</h2>

@@ -56,11 +56,11 @@ export const compliance: Record<Language, {
     },
     privacy: {
       title: 'Privacy Policy',
-      intro: 'How GAP International handles inquiries, website requests and your browser language preference.',
+      intro: 'How GAP International handles inquiries, optional Anta questions, website requests and your browser language preference.',
       sections: [
         {
           heading: 'Controller and purpose',
-          paragraphs: [`${operator}, is the controller for inquiries. The registered establishment is in Keur Guilaye, Commune de Keur Moussa, Thiès, Senegal. GAP uses the information to review your inquiry, reply and follow up on the services or collaboration you ask about.`],
+          paragraphs: [`${operator}, is the controller for website inquiries and Anta questions. The registered establishment is in Keur Guilaye, Commune de Keur Moussa, Thiès, Senegal. GAP uses the information to review your inquiry, reply and follow up on the services or collaboration you ask about.`],
         },
         {
           heading: 'Website inquiries',
@@ -70,10 +70,18 @@ export const compliance: Record<Language, {
           ],
         },
         {
+          heading: 'Anta — optional AI assistant',
+          paragraphs: [
+            'When Anta is available, visitors can choose to ask questions about GAP International. The question and selected chat language are sent to the OpenAI API to generate a reply. Please do not enter names, contact details or confidential or sensitive information. You can use the contact form or email instead.',
+            'GAP does not keep a chat history in its website application; the temporary conversation disappears when the page is closed or reloaded. The API request disables response storage, but OpenAI may retain abuse-monitoring logs including prompts and replies, normally for up to 30 days, subject to its applicable data controls and exceptions. OpenAI does not use API data for model training by default unless data sharing is enabled.',
+            'Cloudflare Turnstile verifies requests to Anta to prevent abuse. It may process IP address, browser and other technical signals for security and fraud prevention. Anta does not send messages or act on a visitor’s behalf; its answers may be inaccurate.',
+          ],
+        },
+        {
           heading: 'Providers, logs and browser storage',
           paragraphs: [
             'Cloudflare Pages hosts this website. Its hosting and security systems may process request data such as IP address, requested URL, time and browser or device information to deliver, protect and troubleshoot the site. The GAP mailbox uses OVHcloud email delivery. Your own email provider also handles mail you send.',
-            'The application stores the EN or FR preference in browser local storage. Clearing site data removes it. The audited application does not set cookies or include analytics, advertising or tracking code. The protected preview uses Cloudflare Access, which may use session cookies and record sign-in events.',
+            'The application stores the EN or FR preference in browser local storage. Clearing site data removes it. The application does not include advertising or analytics trackers. Security services, including Turnstile when Anta is used, may use technical browser data. The protected preview uses Cloudflare Access, which may use session cookies and record sign-in events.',
           ],
         },
         {
@@ -82,7 +90,7 @@ export const compliance: Record<Language, {
         },
         {
           heading: 'International processing',
-          paragraphs: ['Cloudflare and the email delivery chain, including OVHcloud, may process data outside Senegal.'],
+          paragraphs: ['Cloudflare, OpenAI when Anta is used, and the email delivery chain, including Resend and OVHcloud, may process data outside Senegal.'],
         },
         {
           heading: 'Your rights',
@@ -121,11 +129,11 @@ export const compliance: Record<Language, {
     },
     privacy: {
       title: 'Politique de confidentialité',
-      intro: 'Traitement des demandes, des requêtes techniques et de la préférence de langue sur le site de GAP International.',
+      intro: 'Traitement des demandes, des questions facultatives adressées à Anta, des requêtes techniques et de la préférence de langue sur le site de GAP International.',
       sections: [
         {
           heading: 'Responsable et finalités du traitement',
-          paragraphs: [`${operatorFr}, est le responsable du traitement des demandes. L’établissement enregistré est situé à Keur Guilaye, Commune de Keur Moussa, Thiès, Sénégal. GAP utilise ces informations pour examiner votre demande, y répondre et assurer le suivi des prestations ou collaborations qui vous intéressent.`],
+          paragraphs: [`${operatorFr}, est le responsable du traitement des demandes et des questions adressées à Anta. L’établissement enregistré est situé à Keur Guilaye, Commune de Keur Moussa, Thiès, Sénégal. GAP utilise ces informations pour examiner votre demande, y répondre et assurer le suivi des prestations ou collaborations qui vous intéressent.`],
         },
         {
           heading: 'Demandes en ligne',
@@ -135,10 +143,18 @@ export const compliance: Record<Language, {
           ],
         },
         {
+          heading: 'Anta — assistante virtuelle facultative',
+          paragraphs: [
+            'Lorsque Anta est disponible, les visiteurs peuvent lui poser des questions sur GAP International. La question et la langue de discussion choisie sont transmises à l’interface de programmation d’OpenAI pour générer une réponse. Ne saisissez pas de noms, de coordonnées ni d’informations confidentielles ou sensibles. Vous pouvez utiliser le formulaire de contact ou nous écrire par courriel.',
+            'GAP ne conserve pas d’historique des conversations dans son application web ; la conversation temporaire disparaît à la fermeture ou au rechargement de la page. La requête désactive l’enregistrement des réponses, mais OpenAI peut conserver des journaux de surveillance des abus incluant les questions et réponses, normalement jusqu’à 30 jours, conformément à ses paramètres de traitement et aux exceptions applicables. Par défaut, OpenAI n’utilise pas les données de son interface de programmation pour entraîner ses modèles, sauf activation du partage des données.',
+            'Cloudflare Turnstile vérifie les requêtes à Anta afin de prévenir les abus. Il peut traiter l’adresse IP, des informations sur le navigateur et d’autres signaux techniques à des fins de sécurité et de prévention des fraudes. Anta n’envoie pas de messages et n’agit pas au nom des visiteurs ; ses réponses peuvent être inexactes.',
+          ],
+        },
+        {
           heading: 'Prestataires, journaux techniques et stockage local',
           paragraphs: [
             'Cloudflare Pages héberge ce site. Ses systèmes d’hébergement et de sécurité peuvent traiter l’adresse IP, l’URL demandée, l’heure et des informations sur le navigateur ou l’appareil pour fournir, sécuriser et dépanner le service. La messagerie de GAP utilise le service de courrier d’OVHcloud. Votre propre prestataire traite aussi les courriels que vous envoyez.',
-            'Le site mémorise votre choix EN ou FR dans le stockage local de votre navigateur. Vous pouvez le supprimer en effaçant les données du site. L’application auditée ne dépose pas de cookies et n’intègre aucun code d’analyse d’audience, de publicité ou de suivi. La préversion protégée utilise Cloudflare Access, qui peut déposer des cookies de session et journaliser les tentatives de connexion.',
+            'Le site mémorise votre choix EN ou FR dans le stockage local de votre navigateur. Vous pouvez le supprimer en effaçant les données du site. L’application n’intègre aucun traceur publicitaire ni outil d’analyse d’audience. Les services de sécurité, dont Turnstile lors de l’utilisation d’Anta, peuvent utiliser des données techniques du navigateur. La préversion protégée utilise Cloudflare Access, qui peut déposer des cookies de session et journaliser les tentatives de connexion.',
           ],
         },
         {
@@ -147,7 +163,7 @@ export const compliance: Record<Language, {
         },
         {
           heading: 'Traitements hors du Sénégal',
-          paragraphs: ['Cloudflare et les prestataires de messagerie, dont OVHcloud, peuvent traiter des données hors du Sénégal.'],
+          paragraphs: ['Cloudflare, OpenAI lorsque vous utilisez Anta, et les prestataires de messagerie, dont Resend et OVHcloud, peuvent traiter des données hors du Sénégal.'],
         },
         {
           heading: 'Vos droits',
