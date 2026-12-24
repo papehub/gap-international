@@ -5,7 +5,7 @@ import type { Language } from '@/content'
 type Turnstile = {
   render: (element: HTMLElement, options: {
     sitekey: string; action: string; callback: (token: string) => void;
-    'expired-callback': () => void; 'error-callback': () => void; theme: 'light';
+    'expired-callback': () => void; 'error-callback': (code: string) => void; theme: 'light';
   }) => string
   reset: (id: string) => void
   remove: (id: string) => void
@@ -54,7 +54,7 @@ const words = {
   },
 }
 type Exchange = { question: string; answer: string }
-const siteKey = import.meta.env.VITE_ANTA_TURNSTILE_SITE_KEY as string | undefined
+const siteKey = (import.meta.env.VITE_ANTA_TURNSTILE_SITE_KEY as string | undefined)?.trim()
 export const antaVisible = import.meta.env.VITE_ANTA_ENABLED === 'enabled' && Boolean(siteKey)
 
 export function AntaChat({ language }: { language: Language }) {
@@ -68,6 +68,9 @@ export function AntaChat({ language }: { language: Language }) {
   const [sending, setSending] = useState(false)
   const [failed, setFailed] = useState(false)
   const [verificationFailed, setVerificationFailed] = useState(false)
+  const [verificationCode, setVerificationCode] = useState('')
+  const [previewDiagnostics, setPreviewDiagnostics] = useState(false)
+  useEffect(() => { setPreviewDiagnostics(window.location.hostname === 'anta-bilingual-qa.gap-international.pages.dev') }, [])
   const [verificationAttempt, setVerificationAttempt] = useState(0)
   const [exchanges, setExchanges] = useState<Exchange[]>([])
   const challenge = useRef<HTMLDivElement>(null)
@@ -79,15 +82,16 @@ export function AntaChat({ language }: { language: Language }) {
     let active = true
     setToken('')
     setVerificationFailed(false)
+    setVerificationCode('')
     loadTurnstile().then(api => {
       if (!active || !challenge.current) return
       widget.current = api.render(challenge.current, {
         sitekey: key, action: 'anta', theme: 'light',
         callback: value => { if (active) { setToken(value); setVerificationFailed(false) } },
         'expired-callback': () => { if (active) setToken('') },
-        'error-callback': () => { if (active) { setToken(''); setVerificationFailed(true) } },
+        'error-callback': code => { if (active) { setToken(''); setVerificationFailed(true); setVerificationCode(/^\d{6}$/.test(String(code)) ? String(code) : 'widget-error') } },
       })
-    }).catch(() => { if (active) setVerificationFailed(true) })
+    }).catch(() => { if (active) { setVerificationFailed(true); setVerificationCode('widget-load') } })
     return () => {
       active = false
       if (widget.current !== null) { turnstile()?.remove(widget.current); widget.current = null }
@@ -144,6 +148,7 @@ export function AntaChat({ language }: { language: Language }) {
                 <label htmlFor="anta-question">{ui.label}</label>
                 <textarea id="anta-question" maxLength={500} rows={3} required value={question} disabled={sending} onChange={event => setQuestion(event.target.value)} placeholder={ui.placeholder} />
                 <div ref={challenge} className="anta-verification" />
+                {verificationFailed && previewDiagnostics && <p className="anta-notice" role="status">Preview: {verificationCode || 'verification'} · {siteKey?.startsWith('0x4') ? 'site key ending ' + siteKey.slice(-4) + ' (' + siteKey.length + ' chars)' : 'unexpected site key format'}</p>}
                 {verificationFailed && <button type="button" className="editorial-link" onClick={() => setVerificationAttempt(n => n + 1)}>{ui.retry}</button>}
                 {!token && !verificationFailed && <p className="anta-notice">{ui.verify}</p>}
                 <button type="submit" className="anta-primary" disabled={!token || !question.trim() || sending}>{sending ? ui.waiting : ui.send}</button>
