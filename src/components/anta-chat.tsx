@@ -126,6 +126,13 @@ export function AntaChat({ language }: { language: Language }) {
     <section id="anta" className="editorial-article-row anta-section" aria-labelledby="anta-title">
       <h2 id="anta-title">{t.title}</h2>
       <div className="anta-panel">
+        <div className="anta-identity">
+          <img className="anta-avatar" src="/images/anta-avatar.webp" alt="" width={56} height={56} loading="lazy" decoding="async" />
+          <div className="anta-identity-text">
+            <strong>Anta</strong>
+            <span>{language === 'fr' ? 'Assistante virtuelle IA' : 'AI Assistant'}</span>
+          </div>
+        </div>
         <p>{t.intro}</p>
         {!open ? <button type="button" className="anta-primary" onClick={() => setOpen(true)}>{t.start}</button> : (
           <>

@@ -494,3 +494,9 @@ button { cursor: pointer; }
 .anta-form textarea { width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: 5px; padding: .75rem; resize: vertical; background: var(--paper); color: var(--ink); font: inherit; }
 .anta-form .anta-primary { justify-self: start; }
 .anta-verification { max-width: 100%; overflow-x: auto; }
+
+.anta-identity { display: flex; align-items: center; gap: .75rem; margin-bottom: 1rem; }
+.anta-avatar { flex: none; display: block; width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); }
+.anta-identity-text { display: grid; align-content: center; gap: .1rem; }
+.anta-identity-text strong { font-size: 1.05rem; font-weight: 600; line-height: 1.3; }
+.anta-identity-text span { font-size: .8rem; color: var(--muted); line-height: 1.4; }
